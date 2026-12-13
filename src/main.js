@@ -18,8 +18,6 @@ import { createLogger } from './logger.js';
 dotenv.config({ quiet: true })
 
 const log = createLogger('main')
-log.debug("Startup")
-log.info("Startup")
 
 if (app.isPackaged || process.env.FORCE_UPDATE_CHECK) {
     log.info('Checking for app updates...')
