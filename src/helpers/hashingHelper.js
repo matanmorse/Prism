@@ -3,9 +3,12 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { raHasherPath } from '../services/configService.js';
 import {getGameLists} from './metadataHelper.js';
+import { createLogger } from '../logger.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
+
+const log = createLogger("Hashing Helper")
 
 const searchForHashes = async (systemIds, romPath) => {
     // get list of hashes for the system and hashes for the rom
@@ -24,7 +27,7 @@ const searchForHashes = async (systemIds, romPath) => {
         const gameList = gameLists[systemIds.indexOf(id)];
         const game = gameList && gameList.find(x => x.hashes.includes(hash));
         if (!game) continue;
-        console.log(`[Hashing Helper] Found hash match for game ${romPath}: ${game.title}`);
+        log.info(`Found hash match for game ${romPath}: ${game.title}`);
         return {
             title: game.title,
             hash,
@@ -36,7 +39,7 @@ const searchForHashes = async (systemIds, romPath) => {
             description: undefined,
         };
     }
-    console.log(`[Hashing Helper] No hash match found for ${romPath}`);
+    log.info(`No hash match found for ${romPath}`);
     return null;
 }
 
@@ -48,7 +51,7 @@ const hashRom = async (romPath, systemIds) => {
                 const rahasher = spawn(raHasherPath, [id, romPath]);
                 let output = '';
                 // to view hashes, put this after the output+=data;
-                // console.log(`hashing ${romPath} on system ${id} got ${output}`);
+                // log.info(`hashing ${romPath} on system ${id} got ${output}`);
 
                 rahasher.stdout.on('data', (data) => {output += data;
                     });

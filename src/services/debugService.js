@@ -1,9 +1,10 @@
+import { createLogger } from "../logger.js"
 import { romStore } from "./fileService.js"
 import { metadataCache } from "./metadataService.js"
 
+const log = createLogger("Debug Service")
 const clearCache = (key) => {
-    console.log(metadataCache.path)
-    console.log('clearing ' + key)
+    log.info('clearing ' + key)
     if (key === 'metadata') {
         metadataCache.delete('metadata')
     }
@@ -13,7 +14,7 @@ const clearCache = (key) => {
 } 
 
 const clearRoms = () => {
-    console.log('clearing roms')
+    log.info('clearing roms')
     romStore.delete('roms')
 }
 

@@ -11,18 +11,23 @@ import { getEmulatorsConfig, getSupportedEmulators, hasSettings, isDev, resetRom
 import { AutoInstallAndConfigure } from './services/autoInstallService.js'
 import dotenv from 'dotenv'
 import startup from 'electron-squirrel-startup'; 
-import { getMetadata, metadataCache } from './services/metadataService.js';
-import withCache, { clearCache } from './caching.js';
 import { clearCache as clearCacheDebug, clearRoms } from './services/debugService.js';
 import { updateElectronApp } from 'update-electron-app';
+import { createLogger } from './logger.js';
 
-dotenv.config({quiet: true})
+dotenv.config({ quiet: true })
+
+const log = createLogger('main')
+log.debug("Startup")
+log.info("Startup")
 
 if (app.isPackaged || process.env.FORCE_UPDATE_CHECK) {
-    console.log('!!UPDATING APP!!')
+    log.info('Checking for app updates...')
     updateElectronApp()
 }
-
+if (!app.isPackaged) {
+  process.env.ELECTRON_DISABLE_SECURITY_WARNINGS = 'true';
+}
 if (startup) {app.quit()}
 
 const __filename = fileURLToPath(import.meta.url);
@@ -58,7 +63,7 @@ app.whenReady().then(() => {
             try {
                 return { data: await handler(event, ...args), error: null };
             } catch (error) {
-                console.log(error)
+                log.error(error)
                 return { data: null, error: error.message || 'An error occurred', stack: error.stack};
             }
         });

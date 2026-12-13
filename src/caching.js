@@ -1,3 +1,6 @@
+import log from 'electron-log/main'
+
+log.scope('Cache')
 const inFlight = {};
 
 const withCache = async (cache, namespace, key, fetchFn) => {
@@ -8,7 +11,7 @@ const withCache = async (cache, namespace, key, fetchFn) => {
     if (inFlightKey in inFlight) return inFlight[inFlightKey];
 
     inFlight[inFlightKey] = fetchFn().then(value => {
-        console.log('[Cache] Setting Cache Entry for ' + key + ' in ' + namespace)
+        log.debug('[Cache] Setting Cache Entry for ' + key + ' in ' + namespace)
         cache.set(namespace, { ...cache.get(namespace) ?? {}, [key]: value });
         delete inFlight[inFlightKey];
         return value;
@@ -24,7 +27,7 @@ clearCache(metadataCache, 'metadata');              // clear entire metadata nam
 clearCache(metadataCache, 'metadata', 'game.rom'); // clear single entry
 clearCache(metadataCache, 'gameLists', '18');       // clear single system gamelist */
 const clearCache = (cache, ...keys) => {
-    console.log(`[Cache] Clearing`, keys)
+    logger.info(`[Cache] Clearing`, keys)
     
     if (keys.length === 0) {
         cache.clear();

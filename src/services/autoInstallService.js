@@ -9,7 +9,9 @@ import { pipeline } from 'stream/promises';
 import Seven from 'node-7z';
 import sevenBin from '7zip-bin';
 import { glob } from "glob";
+import { createLogger } from "../logger.js";
 
+const log = createLogger("AutoInstall Service")
 const EMULATORS_DIR = path.join(app.getPath('userData'), 'emulators');
 
 const AutoInstallAndConfigure = (async (emulatorName) => {
@@ -23,14 +25,14 @@ const AutoInstallAndConfigure = (async (emulatorName) => {
     }
     const downloadPath = emulator.installLinks.windows
 
-    console.log('Downloading ' + emulatorName)
+    log.info('Downloading ' + emulatorName)
     // Download
     const installDir = path.join(EMULATORS_DIR, emulatorName);
     await fs.mkdir(installDir, {recursive: true });
     const zipPath = path.join(installDir, `${emulatorName}.zip`);
     await downloadFile(downloadPath, zipPath);
 
-    console.log((await fs.stat(zipPath)).size)
+    log.debug("Size: ", (await fs.stat(zipPath)).size)
     // Extract
     // Special case for 7z files since adm-zip doesn't support them
     // For some reason dolphin source is labeled as zip but is actually a 7z file, so we also check the emulator name too
@@ -54,12 +56,11 @@ const AutoInstallAndConfigure = (async (emulatorName) => {
         throw new Error(`No finalExeName specified for emulator ${emulatorName} in config file`)
     }
 
-    console.log(`Looking for executable with name ${emulator.finalExeName} in folder ${installDir}`)
+    log.debug(`Looking for executable with name ${emulator.finalExeName} in folder ${installDir}`)
     // Save EXE Path to config
     const matches = await glob(path.join(installDir, '**/', emulator.finalExeName).replace(/\\/g, '/')); // **/ means find exe in all subfolders
-    console.log(matches[0])
     setEmulatorPath(emulatorName, matches[0])
-    console.log(`Emulator ${emulatorName} installed and configured at path: ${matches[0]}`)
+    log.info(`Emulator ${emulatorName} installed and configured at path: ${matches[0]}`)
     return matches[0];
 })
 

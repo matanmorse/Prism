@@ -6,6 +6,9 @@ import config, { setEmulatorPath } from './configService.js';
 import { romStore } from './fileService.js';
 import { getMetadata, metadataCache } from './metadataService.js';
 import withCache from '../caching.js';
+import { createLogger } from '../logger.js';
+
+const log = createLogger("Scan Service")
 
 const DEFAULT_SCAN_FOLDERS = [
   path.join(os.homedir(), 'Desktop'),
@@ -39,18 +42,23 @@ const scanForRoms = async (folderPath) => {
     if (!fs_sync.existsSync(folderPath)) return;
 
     const scan = async (dir) => {
-        // console.log(`[Scanner] Scanning ${dir}`)
-
-        const entries = await fs.readdir(dir, { withFileTypes: true });
-        await Promise.all(entries.map(async (entry) => {
-        const fullPath = path.join(dir, entry.name);
-        if (entry.isDirectory()) {
-            await scan(fullPath);
-        } else if (entry.isFile() && isSupportedFileType(entry.name)) {
-            console.log(`[Scanner] Found ${fullPath}`)
-            roms.push(fullPath);
+        // log.debug(`Scanning ${dir}`)
+        try {
+            const entries = await fs.readdir(dir, { withFileTypes: true });
+            await Promise.all(entries.map(async (entry) => {
+                const fullPath = path.join(dir, entry.name);
+                if (entry.isDirectory()) {
+                    await scan(fullPath);
+                } else if (entry.isFile() && isSupportedFileType(entry.name)) {
+                    log.info(`Found ${fullPath}`)
+                    roms.push(fullPath);
+                }
+            }));
         }
-        }));
+        catch (e) {
+            log.debug("Caught error when scanning " + dir + ' ' + e)
+        }
+
   };
 
   await scan(folderPath);
@@ -58,28 +66,28 @@ const scanForRoms = async (folderPath) => {
 }
 
 const doEmulatorAutoScan = async(emulatorName) => {
-    console.log(emulatorName);
+    log.debug(`Scanning for ${emulatorName}...`);
     const emulatorExeName = config.emulators.find(x => x.name === emulatorName).finalExeName
 
     var response = await Promise.all(DEFAULT_SCAN_FOLDERS.map(async (folder) => {
         return await scanForExe(emulatorExeName, folder)
     }))
     response = response.filter(Boolean).find(Boolean); // find first non-undefined entry
-    console.log(`[Scanner] Result of scan for ${emulatorName} : ${response}`);
+    log.info(`Result of scan for ${emulatorName} : ${response}`);
     if (!response) return undefined;
     setEmulatorPath(emulatorName, response);
 }
 
 const scanForExe = async (filename, dir) => {
     if (!fs_sync.existsSync(dir)) return;
-    console.log('scanning ' + dir)
+    log.debug('Scanning ' + dir)
     const scan = async (dir) => {
         var entries;
         try {
             entries = await fs.readdir(dir, { withFileTypes: true });
         }
         catch (e) {
-            console.log(`[Scan Service] Error scanning ${dir}: ${e}`)
+            log.debug(`[Scan Service] Error scanning ${dir}: ${e}`)
             return undefined
         }
 
@@ -89,7 +97,7 @@ const scanForExe = async (filename, dir) => {
                 return await scan(fullPath);
             } else if (entry.isFile() && entry.name === filename) {
                 const emulatorExePath = path.join(entry.parentPath, entry.name)
-                console.log(`Path- ${emulatorExePath}`)
+                log.info(`Found emulator at ${emulatorExePath}`)
                 return emulatorExePath;
             }
         }));

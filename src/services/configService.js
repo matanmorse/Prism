@@ -4,6 +4,9 @@ import Store from 'electron-store'
 import { readFileSync } from 'fs';
 import { fileURLToPath } from 'url';
 import { metadataCache } from './metadataService.js';
+import { createLogger } from '../logger.js';
+
+const log = createLogger("Config Service")
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -57,22 +60,22 @@ const settingsStore = new Store({
 })
 
 const setEmulatorPath = (name, path) => {
-    console.log(`setting ${name} to ${path}`)
+    log.debug(`setting ${name} to ${path}`)
     settingsStore.set(`${name}-exe-path`, path)
 }
 
 const resetEmulatorPath = (name) => {
-    console.log(`resetting path for emulator ${name}`)
+    log.debug(`resetting path for emulator ${name}`)
     settingsStore.delete(`${name}-exe-path`)
 }
 
 const setRomFolderPath = (value) => {
-    console.log(`setting rom folder path to ${value}`)
+    log.debug(`setting rom folder path to ${value}`)
     settingsStore.set('romfolder-path', value)
 }
 
 const resetRomFolderPath = () => {
-    console.log('resetting rom folder path')
+    log.debug('resetting rom folder path')
     settingsStore.delete('romfolder-path')
 }
 
@@ -113,7 +116,7 @@ const getSupportedEmulators = (fileFormat) => {
 
 /* When multiple emulators support a single format, remember which one to use in metadata store */
 const setPreferredEmulator = (romPath, emulatorName) => {
-    console.log('[Config Service] Setting preferred emulator for ', romPath, 'to', emulatorName)
+    log.info('Setting preferred emulator for ', romPath, 'to', emulatorName)
     const metadata = metadataCache.get('metadata', {})
     metadata[romPath] = { ...metadata[romPath], preferred_emulator: emulatorName }
     metadataCache.set('metadata', metadata)

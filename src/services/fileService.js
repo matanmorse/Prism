@@ -6,14 +6,16 @@ import os from 'os'
 import ElectronStore from 'electron-store';
 import withCache from '../caching.js';
 import { getMetadata, metadataCache } from './metadataService.js';
+import { createLogger } from '../logger.js';
 
 const romStore = new ElectronStore()
+const log = createLogger("File Service")
+log.info("Store: ", romStore.path);
 
 /* Get games and their associated metadata */
 const getGames = async () => {
     // Get roms from store
     var roms = romStore.get('roms', []);    
-    console.log(romStore.path);
     // add metadata
     roms = await Promise.all(roms.map(async (rom) => {
         const metadata = await withCache(metadataCache, 'metadata', rom, () => getMetadata(rom))
@@ -28,7 +30,7 @@ const getGames = async () => {
 /* Remove a game from the library by deleting its entry in the store */
 const removeGame = async (toDeletePath) => {
     const normalized = path.normalize(toDeletePath)
-    console.log('[File Service] Removing ' + normalized)
+    log.info('Removing ' + normalized)
 
     var roms = romStore.get('roms', [])
     if (!roms.includes(normalized)) return;

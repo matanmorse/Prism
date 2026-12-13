@@ -1,10 +1,11 @@
-import SGDB from "steamgriddb";
+import { createLogger } from "../logger.js";
 import { metadataClient, metadataCache } from "../services/metadataService.js";
 import dotenv from 'dotenv'
 
 dotenv.config({quiet:true})
-
-const SGBDClient = new SGDB(process.env.STEAMGRIDDB_API_KEY ?? "NO_SGDB_KEY_CONFIGURED")
+const RAAPILog = createLogger("RAAPI Helper")
+const SGDBLog = createLogger("SGDB Helper")
+const IGDBLog = createLogger("IGDB Helper")
 
 const sanitizeRomName = (filename) => {
     return filename
@@ -25,7 +26,7 @@ const getGameLists = async (systemIds) => {
 
     const missing = systemIds.filter(id => gameLists[id] === undefined);
     if (missing.length > 0) {
-        console.log(`[RAAPI Helper] Getting missing system IDs: `, missing)
+        RAAPILog.debug(`Getting missing system IDs: `, missing)
         var { data } = await metadataClient.post('/metadata/gamelists', { systemIds: missing });
         gameLists = { ...gameLists, ...data };
         metadataCache.set(`gameLists`, gameLists);
@@ -36,14 +37,14 @@ const getGameLists = async (systemIds) => {
 
 const getIGBBMetadata = async (title) => {
     const {data} = await metadataClient.post('/metadata/igdb', {title})
-    console.log(`[IGDB Helper] Got IGDB Metadata for ${title}`);
+    IGDBLog.debug(`[IGDB Helper] Got IGDB Metadata for ${title}`);
     return data;
 }
 
 /* use steamgriddb to search for the title, then get the cover art for it */
 const getCoverArtFromName = async (title) => {
    const {data} = await metadataClient.post('/metadata/coverart', {title})
-   console.log(`[SGDB Helper] Got image for ${title}: ${data}`)
+   SGDBLog.debug(`[SGDB Helper] Got image for ${title}: ${data}`)
    return data;
 }
 
