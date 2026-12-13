@@ -11,7 +11,9 @@
   },
   "type": "module",
   "dependencies": {
+    "@noriginmedia/norigin-spatial-navigation": "^3.1.0",
     "@retroachievements/api": "^2.10.0",
+    "@vitejs/plugin-react": "^5.0.1",
     "7zip-bin": "^5.2.0",
     "adm-zip": "^0.5.17",
     "apicalypse": "^1.0.5",
@@ -23,11 +25,17 @@
     "electron-store": "^11.0.2",
     "glob": "^13.0.6",
     "igdb-api-node": "^6.0.5",
+    "lucide-react": "^1.9.0",
     "node-7z": "^3.0.0",
     "p-limit": "^7.3.0",
+    "react": "^19.2.5",
+    "react-gamepads": "^1.0.0",
+    "react-router-dom": "^7.14.2",
     "react-spinners": "^0.17.0",
+    "react-ts-gamepads": "^1.0.8",
     "steamgriddb": "^2.2.1",
-    "update-electron-app": "^3.2.0"
+    "update-electron-app": "^3.2.0",
+    "vite": "^7.3.1"
   },
   "scripts": {
     "start": "nodemon --watch src --ext js,json --exec \"cross-env FORCE_COLOR=1 electron-forge start -- --no-deprecation\"",
