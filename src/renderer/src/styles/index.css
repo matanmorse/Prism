@@ -1,102 +1,106 @@
 :root {
-  font-family: system-ui, Avenir, Helvetica, Arial, sans-serif;
-  line-height: 1.5;
-  font-weight: 400;
+	font-family: system-ui, Avenir, Helvetica, Arial, sans-serif;
+	line-height: 1.5;
+	font-weight: 400;
 
-  color-scheme: light dark;
-  color: rgba(255, 255, 255, 0.87);
+	color-scheme: light dark;
+	color: rgba(255, 255, 255, 0.87);
 
-  font-synthesis: none;
-  text-rendering: optimizeLegibility;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
+	font-synthesis: none;
+	text-rendering: optimizeLegibility;
+	-webkit-font-smoothing: antialiased;
+	-moz-osx-font-smoothing: grayscale;
 }
 
 /* Between titlebar and content */
 html,
 body {
-  width: 100%;
-  margin: 0;
-  padding: 0;
-  overflow: hidden;
+	width: 100%;
+	margin: 0;
+	padding: 0;
+	overflow: hidden;
 }
 
 body {
-  box-sizing: border-box;
-  min-height: 100vh;
-  margin: 0;
-  display: flex;
-  justify-content: center;
-  min-width: 320px;
-  background-color: var(--clr-surface-0);
+	box-sizing: border-box;
+	min-height: 100vh;
+	margin: 0;
+	display: flex;
+	justify-content: center;
+	min-width: 320px;
+	background-color: var(--clr-surface-0);
 }
 
 /* Don't edit me, use body instead */
 #main {
-  width: 100%;
+	width: 100%;
 }
 
 #root {
-  position: relative;
-  display: flex;
-  justify-content: flex-start;
-  background-color: var(--clr-surface-a0);
-  overflow: hidden;
-  height: calc(100vh - 30px);
+	position: relative;
+	display: flex;
+	justify-content: flex-start;
+	background-color: var(--clr-surface-a0);
+	overflow: hidden;
+	height: calc(100vh - 30px);
 }
 
 .library,
 .sidebar,
 .background {
-  position: relative;
+	position: relative;
 }
 
 .background {
-  height: 100%;
-  width: 100%;
+	height: 100%;
+	width: 100%;
 }
 
 .library::before,
 .big-picture-library::before,
 .background::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background: radial-gradient(ellipse at 20% 30%, rgba(146, 121, 202, 0.317) 0%, transparent 50%),
-    radial-gradient(ellipse at 80% 70%, rgba(135, 189, 198, 0.269) 0%, transparent 50%);
-  filter: blur(40px);
-  pointer-events: none;
+	content: '';
+	position: absolute;
+	inset: 0;
+	background:
+		radial-gradient(ellipse at 20% 30%, rgba(146, 121, 202, 0.317) 0%, transparent 50%),
+		radial-gradient(ellipse at 80% 70%, rgba(135, 189, 198, 0.269) 0%, transparent 50%);
+	filter: blur(40px);
+	pointer-events: none;
 }
 
 .sidebar::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background: radial-gradient(ellipse at 20% 30%, rgba(138, 92, 246, 0.034) 0%, transparent 50%),
-    radial-gradient(ellipse at 80% 70%, rgba(97, 196, 214, 0.064) 0%, transparent 50%);
-  filter: blur(40px);
-  pointer-events: none;
+	content: '';
+	position: absolute;
+	inset: 0;
+	background:
+		radial-gradient(ellipse at 20% 30%, rgba(138, 92, 246, 0.034) 0%, transparent 50%),
+		radial-gradient(ellipse at 80% 70%, rgba(97, 196, 214, 0.064) 0%, transparent 50%);
+	filter: blur(40px);
+	pointer-events: none;
 }
 
 .bg-dots {
-  position: absolute;
-  inset: 0;
-  background-image: radial-gradient(circle, rgba(138, 92, 246, 0.203) 1px, transparent 1px);
-  background-size: 24px 24px;
-  pointer-events: none;
-  z-index: 0;
+	position: absolute;
+	inset: 0;
+	background-image: radial-gradient(circle, rgba(138, 92, 246, 0.203) 1px, transparent 1px);
+	background-size: 24px 24px;
+	pointer-events: none;
+	z-index: 0;
 }
 
 .library::after,
 .big-picture-library::after,
 .background::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  filter: blur(60px) saturate(0.6);
-  opacity: 0.15;
-  transition: background-image 0.4s ease, opacity 0.4s ease;
-  pointer-events: none;
+	content: '';
+	position: absolute;
+	inset: 0;
+	filter: blur(60px) saturate(0.6);
+	opacity: 0.15;
+	transition:
+		background-image 0.4s ease,
+		opacity 0.4s ease;
+	pointer-events: none;
 }
 
 h1,
@@ -105,524 +109,527 @@ h3,
 h4,
 h5,
 h6 {
-  margin-top: .25rem;
-  margin-bottom: .2rem;
+	margin-top: 0.25rem;
+	margin-bottom: 0.2rem;
 }
 
 a {
-  font-weight: 500;
-  color: #646cff;
-  text-decoration: inherit;
+	font-weight: 500;
+	color: #646cff;
+	text-decoration: inherit;
 }
 
 a:hover {
-  color: #535bf2;
+	color: #535bf2;
 }
 
 /* Base */
 .btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  padding: 6px 14px;
-  border-radius: 6px;
-  border: 1px solid transparent;
-  font-size: 13px;
-  font-weight: 500;
-  cursor: pointer;
-  transition: all 0.15s ease;
-  color: var(--clr-text-primary);
-  height: fit-content;
-  background: transparent;
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	padding: 6px 14px;
+	border-radius: 6px;
+	border: 1px solid transparent;
+	font-size: 13px;
+	font-weight: 500;
+	cursor: pointer;
+	transition: all 0.15s ease;
+	color: var(--clr-text-primary);
+	height: fit-content;
+	background: transparent;
 }
 
 /* Primary - main actions */
 .btn-primary {
-  background: rgba(139, 92, 246, 0.2);
-  border-color: var(--clr-primary-border);
-  color: var(--clr-primary-1);
+	background: rgba(139, 92, 246, 0.2);
+	border-color: var(--clr-primary-border);
+	color: var(--clr-primary-1);
 }
 
 .btn-primary:hover,
 .btn-primary.focused {
-  background: rgba(139, 92, 246, 0.3);
-  border-color: rgba(192, 92, 246, 0.5);
+	background: rgba(139, 92, 246, 0.3);
+	border-color: rgba(192, 92, 246, 0.5);
 }
 
 .btn-primary.selected:hover,
 btn-primary.selected.focused {
-  background: rgba(139, 92, 246, 0.2);
-  border-color: var(--clr-primary-border);
-  color: var(--clr-primary-1);
+	background: rgba(139, 92, 246, 0.2);
+	border-color: var(--clr-primary-border);
+	color: var(--clr-primary-1);
 }
 
 /* Ghost - secondary actions */
 .btn-ghost {
-  background: var(--clr-surface-2);
-  border-color: var(--clr-border);
-  color: var(--clr-text-secondary)
+	background: var(--clr-surface-2);
+	border-color: var(--clr-border);
+	color: var(--clr-text-secondary);
 }
 
 .btn-ghost:hover,
 .btn-ghost.focused {
-  background: var(--clr-surface-3);
-  border-color: rgba(255, 255, 255, 0.12);
-  color: var(--clr-text-primary)
+	background: var(--clr-surface-3);
+	border-color: rgba(255, 255, 255, 0.12);
+	color: var(--clr-text-primary);
 }
 
 /* Danger - destructive actions */
 .btn-danger {
-  background: rgba(248, 113, 113, 0.1);
-  border-color: rgba(248, 113, 113, 0.25);
-  color: #f87171;
+	background: rgba(248, 113, 113, 0.1);
+	border-color: rgba(248, 113, 113, 0.25);
+	color: #f87171;
 }
 
 .btn-danger:hover {
-  background: rgba(248, 113, 113, 0.2);
-  border-color: rgba(248, 113, 113, 0.4);
+	background: rgba(248, 113, 113, 0.2);
+	border-color: rgba(248, 113, 113, 0.4);
 }
 
 /* Success - confirmations */
 .btn-success {
-  background: var(--clr-surface-success);
-  border-color: var(--clr-border-success);
-  color: var(--clr-text-success);
+	background: var(--clr-surface-success);
+	border-color: var(--clr-border-success);
+	color: var(--clr-text-success);
 }
 
 .btn-success:hover {
-  background: var(--clr-success-active);
-  border-color: var(--clr-border-success-active);
+	background: var(--clr-success-active);
+	border-color: var(--clr-border-success-active);
 }
 
 /* Disabled state for all buttons */
 .btn:disabled {
-  opacity: 0.5;
-  cursor: not-allowed;
-  pointer-events: none;
+	opacity: 0.5;
+	cursor: not-allowed;
+	pointer-events: none;
 }
 
 /* Installing - progress bar via background */
 .btn-installing,
 .btn-installing:hover {
-  background: linear-gradient(to right,
-      rgba(139, 92, 246, 0.4) var(--progress, 0%),
-      rgba(139, 92, 246, 0.1) var(--progress, 0%)) !important;
-  border-color: var(--clr-primary-border);
-  color: var(--clr-primary-1);
-  cursor: not-allowed;
-  pointer-events: none;
+	background: linear-gradient(
+		to right,
+		rgba(139, 92, 246, 0.4) var(--progress, 0%),
+		rgba(139, 92, 246, 0.1) var(--progress, 0%)
+	) !important;
+	border-color: var(--clr-primary-border);
+	color: var(--clr-primary-1);
+	cursor: not-allowed;
+	pointer-events: none;
 }
 
 /* Installing - progress bar via background */
 .btn-deleting,
 .btn-deleting:hover {
-  background: linear-gradient(to right,
-      rgb(248, 113, 113, 0.9) var(--progress, 0%),
-      rgba(254, 59, 59, 0.4) var(--progress, 0%));
-  border-color: var(--clr-primary-border);
-  color: var(--clr-primary-1);
-  cursor: not-allowed;
-  pointer-events: none;
+	background: linear-gradient(
+		to right,
+		rgb(248, 113, 113, 0.9) var(--progress, 0%),
+		rgba(254, 59, 59, 0.4) var(--progress, 0%)
+	);
+	border-color: var(--clr-primary-border);
+	color: var(--clr-primary-1);
+	cursor: not-allowed;
+	pointer-events: none;
 }
 
 /* Installed - success state */
 .btn-installed {
-  background: rgba(74, 222, 128, 0.1);
-  border-color: rgba(74, 222, 128, 0.25);
-  color: #4ade80;
-  cursor: default;
-  pointer-events: none;
+	background: rgba(74, 222, 128, 0.1);
+	border-color: rgba(74, 222, 128, 0.25);
+	color: #4ade80;
+	cursor: default;
+	pointer-events: none;
 }
 
 /* Failed state */
 .btn-install-failed {
-  background: rgba(248, 113, 113, 0.1);
-  border-color: rgba(248, 113, 113, 0.25);
-  color: #f87171;
+	background: rgba(248, 113, 113, 0.1);
+	border-color: rgba(248, 113, 113, 0.25);
+	color: #f87171;
 }
 
 /* Icon only */
 .btn-icon {
-  padding: 6px;
-  border-radius: 6px;
+	padding: 6px;
+	border-radius: 6px;
 }
 
 /* Sizes */
 .btn-sm {
-  padding: 4px 10px;
-  font-size: 12px;
+	padding: 4px 10px;
+	font-size: 12px;
 }
 
 .btn-lg {
-  padding: 8px 18px;
-  font-size: 14px;
+	padding: 8px 18px;
+	font-size: 14px;
 }
 
 /* Disabled */
 .btn:disabled {
-  opacity: 0.4;
-  cursor: not-allowed;
-  pointer-events: none;
+	opacity: 0.4;
+	cursor: not-allowed;
+	pointer-events: none;
 }
 
 button:focus-visible {
-  outline: none;
+	outline: none;
 }
 
 .transparent {
-  opacity: 0%;
-  pointer-events: none;
+	opacity: 0%;
+	pointer-events: none;
 }
 
 .text-danger {
-  color: #f87171;
+	color: #f87171;
 }
 
 .text-highlight {
-  color: var(--clr-text-primary) !important;
+	color: var(--clr-text-primary) !important;
 }
 
 .text-primary {
-  color: var(--clr-primary-1)
+	color: var(--clr-primary-1);
 }
 
 .text-info {
-  color: var(--clr-text-secondary);
-  margin-top: .5rem;
-  margin-bottom: .5rem;
+	color: var(--clr-text-secondary);
+	margin-top: 0.5rem;
+	margin-bottom: 0.5rem;
 }
 
 .text-footnote {
-  color: var(--clr-text-tertiary);
+	color: var(--clr-text-tertiary);
 }
 
 .text-xsm {
-  font-size: 10px;
+	font-size: 10px;
 }
 
 .text-sm {
-  font-size: 12px;
+	font-size: 12px;
 }
 
 .text-md {
-  font-size: 14px;
+	font-size: 14px;
 }
 
 .text-lg {
-  font-size: 36px;
+	font-size: 36px;
 }
 
 .pill {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  padding: 3px 10px 3px 20px;
-  border-radius: 99px;
-  font-size: 12px;
-  font-weight: 500;
-  border: 0.5px solid;
-  position: relative;
-  width: fit-content;
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	padding: 3px 10px 3px 20px;
+	border-radius: 99px;
+	font-size: 12px;
+	font-weight: 500;
+	border: 0.5px solid;
+	position: relative;
+	width: fit-content;
 
-  &::before {
-    position: absolute;
-    content: '';
-    border: 3px solid transparent;
-    border-radius: 100%;
-    left: 8px;
-  }
+	&::before {
+		position: absolute;
+		content: '';
+		border: 3px solid transparent;
+		border-radius: 100%;
+		left: 8px;
+	}
 }
 
 .pill-success {
-  background: var(--pill-bg-success);
-  color: var(--pill-text-success);
-  border-color: var(--pill-border-success);
+	background: var(--pill-bg-success);
+	color: var(--pill-text-success);
+	border-color: var(--pill-border-success);
 
-  &::before {
-    border-color: var(--pill-text-success);
-  }
+	&::before {
+		border-color: var(--pill-text-success);
+	}
 }
 
 .pill-warning {
-  background: var(--pill-bg-warning);
-  color: var(--pill-text-warning);
-  border-color: var(--pill-border-warning);
+	background: var(--pill-bg-warning);
+	color: var(--pill-text-warning);
+	border-color: var(--pill-border-warning);
 
-  &::before {
-    border-color: var(--pill-text-warning);
-  }
+	&::before {
+		border-color: var(--pill-text-warning);
+	}
 }
 
 .pill-danger {
-  background: var(--pill-bg-danger);
-  color: var(--pill-text-danger);
-  border-color: var(--pill-border-danger);
+	background: var(--pill-bg-danger);
+	color: var(--pill-text-danger);
+	border-color: var(--pill-border-danger);
 
-  &::before {
-    border-color: var(--pill-text-danger);
-  }
+	&::before {
+		border-color: var(--pill-text-danger);
+	}
 }
 
 .pill-info {
-  background: var(--pill-bg-info);
-  color: var(--pill-text-info);
-  border-color: var(--pill-border-info);
+	background: var(--pill-bg-info);
+	color: var(--pill-text-info);
+	border-color: var(--pill-border-info);
 
-  &::before {
-    border-color: var(--pill-text-info);
-  }
+	&::before {
+		border-color: var(--pill-text-info);
+	}
 }
 
 .pill-neutral {
-  background: var(--pill-bg-neutral);
-  color: var(--pill-text-neutral);
-  border-color: var(--pill-border-neutral);
+	background: var(--pill-bg-neutral);
+	color: var(--pill-text-neutral);
+	border-color: var(--pill-border-neutral);
 
-  &::before {
-    border-color: var(--pill-text-neutral);
-  }
+	&::before {
+		border-color: var(--pill-text-neutral);
+	}
 }
 
 .table {
-  width: 100%;
-  border-collapse: collapse;
-  font-size: 13px;
-  color: var(--clr-text-primary);
-  background: var(--clr-surface-1);
-  border: 1px solid var(--clr-border);
-  margin-bottom: 16px;
+	width: 100%;
+	border-collapse: collapse;
+	font-size: 13px;
+	color: var(--clr-text-primary);
+	background: var(--clr-surface-1);
+	border: 1px solid var(--clr-border);
+	margin-bottom: 16px;
 }
 
 .table thead tr {
-  border: 1px solid var(--clr-border);
-  position: sticky;
-  background-color: rgb(30, 30, 45) !important;
-  top: 0;
-  z-index: 10000;
+	border: 1px solid var(--clr-border);
+	position: sticky;
+	background-color: rgb(30, 30, 45) !important;
+	top: 0;
+	z-index: 10000;
 }
 
 .table thead td,
 .table thead th {
-  padding: 8px 12px;
-  font-weight: 500;
-  font-size: 11px;
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
-  color: var(--clr-text-tertiary);
-  text-align: left;
+	padding: 8px 12px;
+	font-weight: 500;
+	font-size: 11px;
+	text-transform: uppercase;
+	letter-spacing: 0.06em;
+	color: var(--clr-text-tertiary);
+	text-align: left;
 }
 
 .table tbody tr {
-  border-bottom: 1px solid rgba(255, 255, 255, 0.04);
-  transition: background 0.1s ease;
+	border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+	transition: background 0.1s ease;
 }
 
 .table tbody tr:last-child {
-  border-bottom: none;
+	border-bottom: none;
 }
 
 .table tbody tr:hover {
-  background: var(--clr-surface-3);
+	background: var(--clr-surface-3);
 }
 
 .table tbody td {
-  padding: 8px 12px;
-  color: var(--clr-text-secondary);
+	padding: 8px 12px;
+	color: var(--clr-text-secondary);
 }
 
 .table tbody td:first-child {
-  color: var(--clr-text-primary);
+	color: var(--clr-text-primary);
 }
 
 /* Outlined variant */
 .table-outlined {
-  border: 1px solid var(--clr-border);
-  border-radius: 8px;
-  overflow: hidden;
+	border: 1px solid var(--clr-border);
+	border-radius: 8px;
+	overflow: hidden;
 }
 
 .table-outlined thead tr {
-  background: var(--clr-surface-1);
+	background: var(--clr-surface-1);
 }
 
 /* Striped variant */
 .table-striped tbody tr:nth-child(even) {
-  background: var(--clr-surface-1);
+	background: var(--clr-surface-1);
 }
 
 .table-striped tbody tr:nth-child(even):hover {
-  background: var(--clr-surface-2);
+	background: var(--clr-surface-2);
 }
 
 /* Selected row */
 .table tbody tr.selected {
-  background: var(--clr-primary-active);
-  border-color: transparent;
+	background: var(--clr-primary-active);
+	border-color: transparent;
 }
 
 .table tbody tr.selected td {
-  color: var(--clr-primary-1);
+	color: var(--clr-primary-1);
 }
 
 tbody tr:has(input:checked) {
-  background: var(--clr-primary-active) !important;
+	background: var(--clr-primary-active) !important;
 }
-
 
 tbody tr:has(input:checked) td {
-  color: var(--clr-primary-1);
+	color: var(--clr-primary-1);
 }
 
-input[type="checkbox"] {
-  appearance: none;
-  width: 16px;
-  height: 16px;
-  border-radius: 4px;
-  border: 1px solid var(--clr-border);
-  background: var(--clr-surface-2);
-  cursor: pointer;
-  transition: all 0.15s ease;
-  position: relative;
-  flex-shrink: 0;
+input[type='checkbox'] {
+	appearance: none;
+	width: 16px;
+	height: 16px;
+	border-radius: 4px;
+	border: 1px solid var(--clr-border);
+	background: var(--clr-surface-2);
+	cursor: pointer;
+	transition: all 0.15s ease;
+	position: relative;
+	flex-shrink: 0;
 }
 
-input[type="checkbox"]:hover {
-  border-color: var(--clr-primary-border);
-  background: var(--clr-surface-3);
+input[type='checkbox']:hover {
+	border-color: var(--clr-primary-border);
+	background: var(--clr-surface-3);
 }
 
-input[type="checkbox"]:checked {
-  background: rgba(139, 92, 246, 0.25);
-  border-color: rgba(192, 92, 246, 0.6);
+input[type='checkbox']:checked {
+	background: rgba(139, 92, 246, 0.25);
+	border-color: rgba(192, 92, 246, 0.6);
 }
 
-input[type="checkbox"]:checked::after {
-  content: '';
-  position: absolute;
-  left: 4px;
-  top: 1.5px;
-  width: 5px;
-  height: 9px;
-  border: 1.5px solid var(--clr-primary-1);
-  border-top: none;
-  border-left: none;
-  transform: rotate(45deg);
+input[type='checkbox']:checked::after {
+	content: '';
+	position: absolute;
+	left: 4px;
+	top: 1.5px;
+	width: 5px;
+	height: 9px;
+	border: 1.5px solid var(--clr-primary-1);
+	border-top: none;
+	border-left: none;
+	transform: rotate(45deg);
 }
 
-input[type="checkbox"]:indeterminate {
-  background: rgba(139, 92, 246, 0.25);
-  border-color: rgba(192, 92, 246, 0.6);
+input[type='checkbox']:indeterminate {
+	background: rgba(139, 92, 246, 0.25);
+	border-color: rgba(192, 92, 246, 0.6);
 }
 
-input[type="checkbox"]:indeterminate::after {
-  content: '';
-  position: absolute;
-  left: 3px;
-  top: 6.5px;
-  width: 8px;
-  height: 1.5px;
-  background: var(--clr-primary-1);
-  border-radius: 2px;
+input[type='checkbox']:indeterminate::after {
+	content: '';
+	position: absolute;
+	left: 3px;
+	top: 6.5px;
+	width: 8px;
+	height: 1.5px;
+	background: var(--clr-primary-1);
+	border-radius: 2px;
 }
 
-input[type="checkbox"]:disabled {
-  opacity: 0.35;
-  cursor: not-allowed;
+input[type='checkbox']:disabled {
+	opacity: 0.35;
+	cursor: not-allowed;
 }
 
 hr {
-  border: none;
-  height: 1px;
-  background: var(--clr-border);
-  margin: 16px 0px;
+	border: none;
+	height: 1px;
+	background: var(--clr-border);
+	margin: 16px 0px;
 }
 
 label {
-  color: var(--clr-text-secondary);
-  margin-bottom: 8px;
-  display: inline-block;
+	color: var(--clr-text-secondary);
+	margin-bottom: 8px;
+	display: inline-block;
 }
 
 .button-group {
-  display: flex;
-  gap: 10px;
-  justify-content: flex-end;
+	display: flex;
+	gap: 10px;
+	justify-content: flex-end;
 }
 
 ::-webkit-scrollbar {
-  width: 6px;
+	width: 6px;
 }
 
 ::-webkit-scrollbar-track {
-  background: transparent;
+	background: transparent;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: rgba(255, 255, 255, 0.1);
+	background: rgba(255, 255, 255, 0.1);
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: rgba(192, 92, 246, 0.3);
+	background: rgba(192, 92, 246, 0.3);
 }
 
 ::-webkit-scrollbar-thumb:active {
-  background: rgba(192, 92, 246, 0.2);
+	background: rgba(192, 92, 246, 0.2);
 }
 
 .header-noweight {
-  font-weight: normal;
+	font-weight: normal;
 }
 
 .hidden {
-  visibility: hidden;
+	visibility: hidden;
 }
 
 * {
-  --clr-surface-0: rgb(25, 25, 40);
-  --clr-surface-1: rgba(255, 255, 255, 0.025);
-  --clr-surface-2: rgba(255, 255, 255, 0.05);
-  --clr-surface-3: rgba(255, 255, 255, 0.075);
-  --clr-surface-active: rgba(255, 255, 255, 0.05);
+	--clr-surface-0: rgb(25, 25, 40);
+	--clr-surface-1: rgba(255, 255, 255, 0.025);
+	--clr-surface-2: rgba(255, 255, 255, 0.05);
+	--clr-surface-3: rgba(255, 255, 255, 0.075);
+	--clr-surface-active: rgba(255, 255, 255, 0.05);
 
-  --clr-primary-1: rgb(196, 181, 253);
-  --clr-primary-2: #c4b5fd;
-  --clr-primary-active: rgba(139, 92, 246, 0.15);
-  --clr-primary-border: rgba(192, 92, 246, 0.3);
+	--clr-primary-1: rgb(196, 181, 253);
+	--clr-primary-2: #c4b5fd;
+	--clr-primary-active: rgba(139, 92, 246, 0.15);
+	--clr-primary-border: rgba(192, 92, 246, 0.3);
 
-  --clr-border: rgb(255, 255, 255, 0.1);
+	--clr-border: rgb(255, 255, 255, 0.1);
 
-  --clr-text-primary: rgba(255, 255, 255, 0.9);
-  --clr-text-secondary: rgba(255, 255, 255, 0.7);
-  --clr-text-tertiary: rgba(255, 255, 255, 0.4);
+	--clr-text-primary: rgba(255, 255, 255, 0.9);
+	--clr-text-secondary: rgba(255, 255, 255, 0.7);
+	--clr-text-tertiary: rgba(255, 255, 255, 0.4);
 
-  --clr-surface-success: rgba(74, 222, 128, 0.1);
-  --clr-border-success: rgba(74, 222, 128, 0.25);
-  --clr-text-success: #4ade80;
+	--clr-surface-success: rgba(74, 222, 128, 0.1);
+	--clr-border-success: rgba(74, 222, 128, 0.25);
+	--clr-text-success: #4ade80;
 
-  --clr-success-active: rgba(74, 222, 128, 0.2);
-  --clr-border-success-active: rgba(74, 222, 128, 0.4);
+	--clr-success-active: rgba(74, 222, 128, 0.2);
+	--clr-border-success-active: rgba(74, 222, 128, 0.4);
 
-  /* Pill backgrounds */
-  --pill-bg-success: rgba(16, 185, 129, 0.12);
-  --pill-bg-warning: rgba(245, 158, 11, 0.12);
-  --pill-bg-danger: rgba(239, 68, 68, 0.12);
-  --pill-bg-info: rgba(99, 102, 241, 0.12);
-  --pill-bg-neutral: rgba(255, 255, 255, 0.08);
+	/* Pill backgrounds */
+	--pill-bg-success: rgba(16, 185, 129, 0.12);
+	--pill-bg-warning: rgba(245, 158, 11, 0.12);
+	--pill-bg-danger: rgba(239, 68, 68, 0.12);
+	--pill-bg-info: rgba(99, 102, 241, 0.12);
+	--pill-bg-neutral: rgba(255, 255, 255, 0.08);
 
-  /* Pill text */
-  --pill-text-success: #34d399;
-  --pill-text-warning: #fbbf24;
-  --pill-text-danger: #f87171;
-  --pill-text-info: #a5b4fc;
-  --pill-text-neutral: rgba(255, 255, 255, 0.5);
+	/* Pill text */
+	--pill-text-success: #34d399;
+	--pill-text-warning: #fbbf24;
+	--pill-text-danger: #f87171;
+	--pill-text-info: #a5b4fc;
+	--pill-text-neutral: rgba(255, 255, 255, 0.5);
 
-  /* Pill borders */
-  --pill-border-success: rgba(16, 185, 129, 0.25);
-  --pill-border-warning: rgba(245, 158, 11, 0.25);
-  --pill-border-danger: rgba(239, 68, 68, 0.25);
-  --pill-border-info: rgba(99, 102, 241, 0.25);
-  --pill-border-neutral: rgba(255, 255, 255, 0.1);
+	/* Pill borders */
+	--pill-border-success: rgba(16, 185, 129, 0.25);
+	--pill-border-warning: rgba(245, 158, 11, 0.25);
+	--pill-border-danger: rgba(239, 68, 68, 0.25);
+	--pill-border-info: rgba(99, 102, 241, 0.25);
+	--pill-border-neutral: rgba(255, 255, 255, 0.1);
 
-  box-sizing: border-box;
-  user-select: none;
+	box-sizing: border-box;
+	user-select: none;
 }
