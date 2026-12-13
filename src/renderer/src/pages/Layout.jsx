@@ -1,25 +1,32 @@
-import { useEffect, useState } from 'react'
-import { useModal } from '../contexts/ModalContext'
-import ErrorModal from '../modals/ErrorModal'
+import { useEffect } from 'react';
+
 import { useBigPicture } from '../contexts/BigPictureContext';
+import { useModal } from '../contexts/ModalContext';
+import ErrorModal from '../modals/ErrorModal';
 import BigPictureLayout from './BigPictureLayout';
 import DesktopLayout from './DesktopLayout';
 
 const Layout = () => {
-    const { showModal, hideModal } = useModal();
-    useEffect(() => {
-        const handler = (event) => {
-            showModal(<ErrorModal message={event.reason.message} hideModal={hideModal} stack={event.reason.stack} />);
-        };
+	const { showModal, hideModal } = useModal();
+	useEffect(() => {
+		const handler = (event) => {
+			showModal(
+				<ErrorModal
+					message={event.reason.message}
+					hideModal={hideModal}
+					stack={event.reason.stack}
+				/>,
+			);
+		};
 
-        window.addEventListener('unhandledrejection', handler);
-        return () => window.removeEventListener('unhandledrejection', handler);
-    }, []); // empty dep array = register once on mount, clean up on unmount
+		window.addEventListener('unhandledrejection', handler);
+		return () => window.removeEventListener('unhandledrejection', handler);
+	}, []); // empty dep array = register once on mount, clean up on unmount
 
-    const { isBigPicture } = useBigPicture()
+	const { isBigPicture } = useBigPicture();
 
-    if (isBigPicture) return <BigPictureLayout />
-    else return <DesktopLayout />
-}
+	if (isBigPicture) return <BigPictureLayout />;
+	else return <DesktopLayout />;
+};
 
-export default Layout
+export default Layout;

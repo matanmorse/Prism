@@ -1,321 +1,314 @@
 .settings-modal {
-  display: flex;
-  background-color: var(--clr-surface-0);
-  width: 80vw;
-  height: 85vh !important;
-  border-radius: 8px;
-  position: relative;
-  height: 100%;
+	display: flex;
+	background-color: var(--clr-surface-0);
+	width: 80vw;
+	height: 85vh !important;
+	border-radius: 8px;
+	position: relative;
+	height: 100%;
 }
 
 .settings-form {
-    background-color: var(--clr-surface-a10);
-    padding: 1rem 2rem 1rem 2rem ;  
-    text-align: start;
-    border-radius: 10px;
-    min-height: 400px;
-    width: 100%;
-    color: var(--clr-text-secondary);
-  }
+	background-color: var(--clr-surface-a10);
+	padding: 1rem 2rem 1rem 2rem;
+	text-align: start;
+	border-radius: 10px;
+	min-height: 400px;
+	width: 100%;
+	color: var(--clr-text-secondary);
+}
 
 .settings-form > .label-wrapper > p {
-  color: var(--clr-text-primary)
+	color: var(--clr-text-primary);
 }
 
 .label-wrapper > p {
-  color: var(--clr-text-secondary)
+	color: var(--clr-text-secondary);
 }
 
 .emulator-settings {
-  flex: 5;
-  display: flex;
-  flex-direction: column;
-  padding: 2rem;
-  background-color: var(--clr-surface-1);
-  }
-
-  .buttons {
-    display: flex;
-    width: 100% !important;
-    flex-direction: column;
-    gap: 1rem;
-    width: fit-content;
-    button {
-      width: fit-content  ;
-    }
-  }
-
-  .button-label {
-    display: flex;
-    justify-content: space-between;
-    width: 100%;
-  }
-
-  .emulator-settings-wrapper {
-    max-width: 1000px;
-  }
-
-
-  .exe-path-form-wrapper {
-    margin-top: 1rem;
-    display: flex;
-    flex-direction: column;
-  }
-
-  .input-wrapper {
-    flex: 1;
-    display: flex;
-    position: relative;
-  }
-
-  .bi-x-lg {
-    position:absolute;
-    top: 12px;
-    right: 10px;
-  }
-
-  .bi-x-lg:hover {
-      cursor: pointer;
-  }
-  .gray-text::placeholder {
-  color: var(--clr-light-a50) !important;
-  }
-  
-  .current-exe-path::placeholder {
-    color: var(--clr-text-tertiary);
-  }
-
-  .current-exe-path {
-    width: 100%;
-    background-color: transparent;
-    border: none;
-    &:focus-visible {
-      outline: none;
-    }
-  }
-
-  .flex-row {
-    display: flex;
-    gap: 10px;
-  }
-
-  .exe-input-wrapper {
-    gap: .5rem;
-    display: flex;
-    align-items: stretch;
-    width: 100%;
-    max-width: 600px;
-      background-color: var(--clr-surface-1);
-    border: 1px solid var(--clr-border);
-    padding: 5px;
-
-  }
-
-  .exe-input-button {
-    color: var(--clr-text-secondary);
-    font-size: 16px
-  }
-
-  .settings-gear {
-    font-size: 22pt;
-    color: var(--clr-primary-a20)
-  }
-
-
-.custom-file-input::-webkit-file-upload-button {
-    visibility: hidden;
+	flex: 5;
+	display: flex;
+	flex-direction: column;
+	padding: 2rem;
+	background-color: var(--clr-surface-1);
 }
 
+.buttons {
+	display: flex;
+	width: 100% !important;
+	flex-direction: column;
+	gap: 1rem;
+	width: fit-content;
+	button {
+		width: fit-content;
+	}
+}
+
+.button-label {
+	display: flex;
+	justify-content: space-between;
+	width: 100%;
+}
+
+.emulator-settings-wrapper {
+	max-width: 1000px;
+}
+
+.exe-path-form-wrapper {
+	margin-top: 1rem;
+	display: flex;
+	flex-direction: column;
+}
+
+.input-wrapper {
+	flex: 1;
+	display: flex;
+	position: relative;
+}
+
+.bi-x-lg {
+	position: absolute;
+	top: 12px;
+	right: 10px;
+}
+
+.bi-x-lg:hover {
+	cursor: pointer;
+}
+.gray-text::placeholder {
+	color: var(--clr-light-a50) !important;
+}
+
+.current-exe-path::placeholder {
+	color: var(--clr-text-tertiary);
+}
+
+.current-exe-path {
+	width: 100%;
+	background-color: transparent;
+	border: none;
+	&:focus-visible {
+		outline: none;
+	}
+}
+
+.flex-row {
+	display: flex;
+	gap: 10px;
+}
+
+.exe-input-wrapper {
+	gap: 0.5rem;
+	display: flex;
+	align-items: stretch;
+	width: 100%;
+	max-width: 600px;
+	background-color: var(--clr-surface-1);
+	border: 1px solid var(--clr-border);
+	padding: 5px;
+}
+
+.exe-input-button {
+	color: var(--clr-text-secondary);
+	font-size: 16px;
+}
+
+.settings-gear {
+	font-size: 22pt;
+	color: var(--clr-primary-a20);
+}
+
+.custom-file-input::-webkit-file-upload-button {
+	visibility: hidden;
+}
 
 .sidebar-title {
-  font-size: 14px;
-  margin-top: 0px;
-  margin: .5rem;
-  color: var(--clr-text-tertiary);
-  font-weight: normal;
+	font-size: 14px;
+	margin-top: 0px;
+	margin: 0.5rem;
+	color: var(--clr-text-tertiary);
+	font-weight: normal;
 }
 
 .settings-sidebar-option {
-  font-size: 18px;
-  margin: 0px;
-  color: var(--clr-text-secondary);
-  font-weight: normal;
+	font-size: 18px;
+	margin: 0px;
+	color: var(--clr-text-secondary);
+	font-weight: normal;
 }
 
 .emulators-list {
-  background-color: var(--clr-surface-1);
-  display: flex;
-  height: 100%;
-  flex-direction: column;
-  border-right: 1px solid var(--clr-border);
-  width: fit-content;
-  min-width: 175px;
+	background-color: var(--clr-surface-1);
+	display: flex;
+	height: 100%;
+	flex-direction: column;
+	border-right: 1px solid var(--clr-border);
+	width: fit-content;
+	min-width: 175px;
 }
 
 .emulators-settings {
-  display: flex;
-  flex: 1;
+	display: flex;
+	flex: 1;
 }
 
 .text-info {
-  color: var(--clr-text-secondary);
+	color: var(--clr-text-secondary);
 }
 
 .close-modal {
-  position: absolute;
-  top: 0px;
-  right: 4px;
-  font-size: 24px;
-  color: var(--clr-text-secondary)
+	position: absolute;
+	top: 0px;
+	right: 4px;
+	font-size: 24px;
+	color: var(--clr-text-secondary);
 }
 
 .option-icon-group {
-  padding:  10px 15px 10px 15px;
-  display: flex;
-  gap: 8px;
-  align-items: center;
-  border-top: 1px solid transparent;
-  border-bottom: 1px solid transparent;
+	padding: 10px 15px 10px 15px;
+	display: flex;
+	gap: 8px;
+	align-items: center;
+	border-top: 1px solid transparent;
+	border-bottom: 1px solid transparent;
 
-  &:hover {
-    cursor: pointer;
-    background-color: var(--clr-surface-active);
-  }
+	&:hover {
+		cursor: pointer;
+		background-color: var(--clr-surface-active);
+	}
 
-  &.selected {
-    background-color: var(--clr-surface-active);
-    border-color: var(--clr-surface-3);
-  }
+	&.selected {
+		background-color: var(--clr-surface-active);
+		border-color: var(--clr-surface-3);
+	}
 }
 
 .custom-file-input::before {
-  content: 'Select some files';
-  display: inline-block;
-  background: linear-gradient(top, #f9f9f9, #e3e3e3);
-  border: 1px solid #999;
-  border-radius: 3px;
-  padding: 5px 8px;
-  outline: none;
-  white-space: nowrap;
-  -webkit-user-select: none;
-  user-select: none;
-  cursor: pointer;
-  font-weight: 700;
-  font-size: 10pt;
+	content: 'Select some files';
+	display: inline-block;
+	background: linear-gradient(top, #f9f9f9, #e3e3e3);
+	border: 1px solid #999;
+	border-radius: 3px;
+	padding: 5px 8px;
+	outline: none;
+	white-space: nowrap;
+	-webkit-user-select: none;
+	user-select: none;
+	cursor: pointer;
+	font-weight: 700;
+	font-size: 10pt;
 }
 
-
 .custom-file-input:hover::before {
-  border-color: black;
+	border-color: black;
 }
 
 .reset-button {
-  background-color: var(--clr-danger);
+	background-color: var(--clr-danger);
 }
 
-
 .citra-logo {
-  src: url('https://upload.wikimedia.org/wikipedia/commons/d/d4/Citra_Logo.svg');
-  height: 20px;
+	src: url('https://upload.wikimedia.org/wikipedia/commons/d/d4/Citra_Logo.svg');
+	height: 20px;
 }
 
 .label-wrapper {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  font-size: larger;
-  padding: 10px 15px 10px 15px;
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	font-size: larger;
+	padding: 10px 15px 10px 15px;
 }
 
 .settings-form > .label-wrapper {
-  background-color: var(--clr-surface-3);
-  border-radius: 5px;
-  width: fit-content;
+	background-color: var(--clr-surface-3);
+	border-radius: 5px;
+	width: fit-content;
 }
 .auto-install-buttons-wrapper {
-  display: flex;
-  gap: 1rem;
-  margin-top: 2rem;
+	display: flex;
+	gap: 1rem;
+	margin-top: 2rem;
 }
 
 .configure-manually-button {
-  background-color: var(--clr-surface-a30);
+	background-color: var(--clr-surface-a30);
 }
 
 .no-emulator-configured {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  text-align: center;
-  gap: 1rem;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	text-align: center;
+	gap: 1rem;
 }
 .auto-install-progress {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: .5rem;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: 0.5rem;
 }
 
 .emulator-header-surface {
-  background-color: var(--clr-surface-a20);
-  padding: .5rem 1rem;
-  border-radius: 5px;
+	background-color: var(--clr-surface-a20);
+	padding: 0.5rem 1rem;
+	border-radius: 5px;
 }
 
 .auto-install-link {
-  text-decoration: underline;
-  &:hover {
-     cursor:pointer;
-  }
+	text-decoration: underline;
+	&:hover {
+		cursor: pointer;
+	}
 }
 
 .emulator-settings-sidebar {
-  border-right: 1px solid var(--clr-border);
-  background-color: var(--clr-surface-1);
-  min-width: 175px;
+	border-right: 1px solid var(--clr-border);
+	background-color: var(--clr-surface-1);
+	min-width: 175px;
 }
 
 .rom-settings {
-  padding: 2rem;
-  display: flex;
-  flex-direction: column;
-  width: 100%
+	padding: 2rem;
+	display: flex;
+	flex-direction: column;
+	width: 100%;
 }
 
 .reset-emulator {
-  font-size: 14px;
-  position:unset;
-  margin-top: 3px;
-  color: var(--clr-text-secondary)
+	font-size: 14px;
+	position: unset;
+	margin-top: 3px;
+	color: var(--clr-text-secondary);
 }
-
 
 .emulator-select-wrapper {
-  box-sizing: content-box;
-  border-top: 1px solid transparent;
-  border-bottom: 1px solid transparent;
+	box-sizing: content-box;
+	border-top: 1px solid transparent;
+	border-bottom: 1px solid transparent;
 }
 .emulator-select-wrapper:hover {
-  cursor: pointer;
-  background-color: var(--clr-surface-active);
+	cursor: pointer;
+	background-color: var(--clr-surface-active);
 }
 
 .emulator-select-selected {
-  background-color: var(--clr-surface-active);
-  border-color: var(--clr-surface-active);
+	background-color: var(--clr-surface-active);
+	border-color: var(--clr-surface-active);
 }
 
 .games-table-topbar {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  margin-bottom: .25rem;
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	margin-bottom: 0.25rem;
 }
 
 .table-wrapper {
-  border-top: 1px solid var(--clr-border);
-  border-bottom: 1px solid var(--clr-border);
-  height: fit-content;
-  overflow-y: auto;
-  min-height: 0;
+	border-top: 1px solid var(--clr-border);
+	border-bottom: 1px solid var(--clr-border);
+	height: fit-content;
+	overflow-y: auto;
+	min-height: 0;
 }

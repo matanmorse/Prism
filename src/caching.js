@@ -1,24 +1,24 @@
-import log from 'electron-log/main'
+import log from 'electron-log/main';
 
-log.scope('Cache')
+log.scope('Cache');
 const inFlight = {};
 
 const withCache = async (cache, namespace, key, fetchFn) => {
-    const store = cache.get(namespace) ?? {};
-    if (key in store) return store[key];
+	const store = cache.get(namespace) ?? {};
+	if (key in store) return store[key];
 
-    const inFlightKey = `${namespace}:${key}`;
-    if (inFlightKey in inFlight) return inFlight[inFlightKey];
+	const inFlightKey = `${namespace}:${key}`;
+	if (inFlightKey in inFlight) return inFlight[inFlightKey];
 
-    inFlight[inFlightKey] = fetchFn().then(value => {
-        log.debug('[Cache] Setting Cache Entry for ' + key + ' in ' + namespace)
-        cache.set(namespace, { ...cache.get(namespace) ?? {}, [key]: value });
-        delete inFlight[inFlightKey];
-        return value;
-    });
+	inFlight[inFlightKey] = fetchFn().then((value) => {
+		log.debug('[Cache] Setting Cache Entry for ' + key + ' in ' + namespace);
+		cache.set(namespace, { ...(cache.get(namespace) ?? {}), [key]: value });
+		delete inFlight[inFlightKey];
+		return value;
+	});
 
-    return inFlight[inFlightKey];
-}
+	return inFlight[inFlightKey];
+};
 
 /* Clear any entry from the cache
 Usage: 
@@ -27,30 +27,30 @@ clearCache(metadataCache, 'metadata');              // clear entire metadata nam
 clearCache(metadataCache, 'metadata', 'game.rom'); // clear single entry
 clearCache(metadataCache, 'gameLists', '18');       // clear single system gamelist */
 const clearCache = (cache, ...keys) => {
-    logger.info(`[Cache] Clearing`, keys)
-    
-    if (keys.length === 0) {
-        cache.clear();
-        return;
-    }
+	log.info(`[Cache] Clearing`, keys);
 
-    if (keys.length === 1) {
-        cache.delete(keys[0]);
-        return;
-    }
+	if (keys.length === 0) {
+		cache.clear();
+		return;
+	}
 
-    // drill into nested keys
-    const [rootKey, ...nestedKeys] = keys;
-    let store = cache.get(rootKey);
-    if (!store) return;
+	if (keys.length === 1) {
+		cache.delete(keys[0]);
+		return;
+	}
 
-    // navigate to the parent of the target key
-    const target = nestedKeys.slice(0, -1).reduce((obj, key) => obj?.[key], store);
-    if (!target) return;
+	// drill into nested keys
+	const [rootKey, ...nestedKeys] = keys;
+	let store = cache.get(rootKey);
+	if (!store) return;
 
-    delete target[nestedKeys.at(-1)];
-    cache.set(rootKey, store);
-}
+	// navigate to the parent of the target key
+	const target = nestedKeys.slice(0, -1).reduce((obj, key) => obj?.[key], store);
+	if (!target) return;
+
+	delete target[nestedKeys.at(-1)];
+	cache.set(rootKey, store);
+};
 
 export default withCache;
-export {clearCache}
+export { clearCache };

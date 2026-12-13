@@ -1,10 +1,11 @@
-import Debug from "../pages/Debug";
+import Debug from '../pages/Debug';
 
 const DebugModal = () => {
-    return (
-    <>
-        <Debug />
-    </>)
-}
+	return (
+		<>
+			<Debug />
+		</>
+	);
+};
 
 export default DebugModal;
