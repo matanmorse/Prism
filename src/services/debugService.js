@@ -1,4 +1,6 @@
-import { createLogger } from '../logger.js';
+import { shell } from 'electron';
+
+import { createLogger, logPath } from '../logger.js';
 import { romStore } from './fileService.js';
 import { metadataCache } from './metadataService.js';
 
@@ -17,4 +19,13 @@ const clearRoms = () => {
 	romStore.delete('roms');
 };
 
-export { clearCache, clearRoms };
+const openLogFile = async () => {
+	// Open with the OS default application for that file type
+	const error = await shell.openPath(logPath);
+	if (error) {
+		// openPath resolves to an error string; empty string means success
+		console.error('Failed to open:', error);
+	}
+};
+
+export { clearCache, clearRoms, openLogFile };

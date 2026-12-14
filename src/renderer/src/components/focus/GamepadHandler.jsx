@@ -90,7 +90,10 @@ export default function GamepadHandler() {
 
 			// One-shot buttons
 			if (pressed(2) && !wasPressed(2)) navigate('enter');
-			if (pressed(1) && !wasPressed(1)) navigate('back');
+			if (pressed(1) && !wasPressed(1)) {
+				console.log('Navigating back');
+				navigate('back');
+			}
 
 			const lx = gp.axes[0] ?? 0;
 			const ly = gp.axes[1] ?? 0;

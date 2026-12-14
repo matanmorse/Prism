@@ -9,6 +9,7 @@ import { ModalProvider } from './contexts/ModalContext.jsx';
 import { EmulatorProvider } from './contexts/SharedContext.jsx';
 import BigPictureEmulatorSettings from './pages/BigPictureEmulatorSettings.jsx';
 import BigPictureLibrarySettings from './pages/BigPictureLibrarySettings.jsx';
+import BigPictureSettings from './pages/BigPictureSettings.jsx';
 import Layout from './pages/Layout.jsx';
 import App from './pages/Library.jsx';
 
@@ -39,6 +40,7 @@ createRoot(document.getElementById('main')).render(
 										path="/library_settings"
 										element={<BigPictureLibrarySettings />}
 									/>
+									<Route path="/settings" element={<BigPictureSettings />} />
 								</Route>
 							</Routes>
 						</ModalProvider>

@@ -2,11 +2,11 @@ import { useState } from 'react';
 import { FocusContext } from '@noriginmedia/norigin-spatial-navigation';
 import { Gamepad2 } from 'lucide-react';
 
-import BigPictureSettingsContent from '../components/big_picture/big_picture_settings/BigPictureSettingsContent';
-import BigPictureSettingsSidebar from '../components/big_picture/big_picture_settings/BigPictureSettingsSidebar';
+import BigPictureSettingsContent from '../components/big_picture/big_picture_emulator_settings/BigPictureSettingsContent';
+import BigPictureSettingsSidebar from '../components/big_picture/big_picture_emulator_settings/BigPictureSettingsSidebar';
 import useFocus from '../hooks/useFocus';
 
-import '../styles/big_picture/BigPictureSettings.css';
+import '../styles/big_picture/BigPictureEmulatorSettings.css';
 
 export default function BigPictureEmulatorSettings() {
 	const { focusKey, ref } = useFocus({ focusKey: 'EMULATOR_SETTINGS_ROOT' });

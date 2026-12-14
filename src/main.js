@@ -20,7 +20,7 @@ import {
 	resetSettings,
 	setPreferredEmulator,
 } from './services/configService.js';
-import { clearCache as clearCacheDebug, clearRoms } from './services/debugService.js';
+import { clearCache as clearCacheDebug, clearRoms, openLogFile } from './services/debugService.js';
 import { getGames, removeGame, selectExe, selectRomFolder } from './services/fileService.js';
 import { launchGame } from './services/launchGameService.js';
 import { doEmulatorAutoScan, doRomAutoScan } from './services/scanService.js';
@@ -100,6 +100,7 @@ app.whenReady().then(() => {
 	handleIpc('get-supported-emulators', (e, fileFormat) => getSupportedEmulators(fileFormat));
 	handleIpc('clear-cache', (e, key) => clearCacheDebug(key));
 	handleIpc('clear-roms', () => clearRoms());
+	handleIpc('open-log', () => openLogFile());
 	handleIpc('do-rom-auto-scan', () => doRomAutoScan());
 	handleIpc('do-emulator-auto-scan', (e, emulatorName) => doEmulatorAutoScan(emulatorName));
 	handleIpc('remove-game', (e, toDeletePath) => removeGame(toDeletePath));

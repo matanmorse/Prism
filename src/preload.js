@@ -56,6 +56,7 @@ contextBridge.exposeInMainWorld('scanService', {
 contextBridge.exposeInMainWorld('debugService', {
 	clearCache: (key) => invoke('clear-cache', key),
 	clearRoms: () => invoke('clear-roms'),
+	openLogFile: () => invoke('open-log'),
 });
 
 contextBridge.exposeInMainWorld('ipcRenderer', {

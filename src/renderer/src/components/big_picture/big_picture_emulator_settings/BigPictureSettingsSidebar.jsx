@@ -7,9 +7,9 @@ import {
 	setFocus,
 } from '@noriginmedia/norigin-spatial-navigation';
 
-import EmulatorNameAndIcon from '../../../components/EmulatorNameAndIcon';
 import { useEmulator } from '../../../contexts/SharedContext';
 import useFocus from '../../../hooks/useFocus';
+import EmulatorNameAndIcon from '../../EmulatorNameAndIcon';
 
 const FocusEmulatorOption = ({ emulatorName, selected, setSelected }) => {
 	const { focused, ref } = useFocus({

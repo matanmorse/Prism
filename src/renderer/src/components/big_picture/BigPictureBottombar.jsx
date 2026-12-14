@@ -9,15 +9,12 @@ import {
 } from 'lucide-react';
 
 import { useBigPicture } from '../../contexts/BigPictureContext';
-import { useModal } from '../../contexts/ModalContext';
-import Settings from '../../pages/Settings';
 import FocusButton from '../focus/FocusButton';
 import PrismIcon from '../PrismIcon';
 
 const BigPictureBottombar = () => {
 	const navigate = useNavigate();
 	const { focused, focusKey, ref } = useFocusable({ focusKey: 'BOTTOMBAR' });
-	const { showModal } = useModal();
 	const { toggle } = useBigPicture();
 
 	return (
@@ -37,7 +34,7 @@ const BigPictureBottombar = () => {
 				/>
 				<FocusButton icon={<UserCircle2 size={60} />} />
 				<FocusButton
-					onClick={() => showModal(<Settings />)}
+					onClick={() => navigate('/settings')}
 					icon={<SettingsIcon size={60} />}
 				/>
 				<FocusButton onClick={() => toggle()} icon={<PowerCircle size={60} />} />

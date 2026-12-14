@@ -26,21 +26,7 @@
 			"name": "Dolphin",
 			"prettyName": "Dolphin",
 			"systemNames": ["Wii"],
-			"fileFormats": [
-				"iso",
-				"rvz",
-				"gcz",
-				"gcm",
-				"wia",
-				"ciso",
-				"dol",
-				"wbfs",
-				"rvz",
-				"iso",
-				"wia",
-				"wad",
-				"dol"
-			],
+			"fileFormats": ["iso", "rvz"],
 			"installLinks": {
 				"windows": "https://dl.dolphin-emu.org/releases/2603a/dolphin-2603a-x64.7z"
 			},
@@ -84,8 +70,6 @@
 			"systemNames": ["NES", "SNES", "N64", "GameBoy", "GBA", "Arcade"],
 			"fileFormats": [
 				"cue",
-				"chd",
-				"mmi",
 				"n64",
 				"v64",
 				"z64",
@@ -130,7 +114,7 @@
 		{
 			"name": "DuckStation",
 			"prettyName": "DuckStation",
-			"fileFormats": ["chd", "iso", "m3u", "pbp", "ecm", "mds", "mdf"],
+			"fileFormats": ["chd", "iso", "m3u"],
 			"systemNames": ["PlayStation 1"],
 			"installLinks": {
 				"windows": "https://github.com/stenzek/duckstation/releases/download/latest/duckstation-windows-x64-release.zip"
@@ -140,7 +124,7 @@
 		{
 			"name": "Snes9x",
 			"prettyName": "Snes9x",
-			"fileFormats": ["smc", "sfc", "fig", "swc", "gd3"],
+			"fileFormats": ["smc", "sfc"],
 			"systemNames": ["SNES"],
 			"installLinks": {
 				"windows": "https://dl.emulator-zone.com/download.php/emulators/snes/snes9x/snes9x-1.62.3-win32-x64.zip"
@@ -168,28 +152,16 @@
 	],
 	"fileFormats": {
 		"3ds": ["Citra"],
-		"cci": ["Citra"],
-		"cia": ["Citra"],
 		"3dsx": ["Citra"],
 		"nds": ["MelonDS"],
 		"iso": ["Dolphin", "PPSSPP", "PCSX2", "DuckStation"],
 		"rvz": ["Dolphin"],
-		"gcz": ["Dolphin"],
-		"gcm": ["Dolphin"],
-		"wia": ["Dolphin"],
-		"ciso": ["Dolphin"],
-		"dol": ["Dolphin"],
-		"wbfs": ["Dolphin"],
-		"wad": ["Dolphin"],
 		"chd": ["PPSSPP", "PCSX2", "DuckStation"],
 		"pbp": ["PPSSPP", "DuckStation"],
-		"prx": ["PPSSPP"],
 		"wua": ["Cemu"],
 		"wux": ["Cemu"],
 		"wud": ["Cemu"],
-		"rpx": ["Cemu"],
 		"cue": ["Ares"],
-		"mmi": ["Ares"],
 		"n64": ["Ares"],
 		"v64": ["Ares"],
 		"z64": ["Ares"],
@@ -197,7 +169,6 @@
 		"sfc": ["Ares", "Snes9x"],
 		"smc": ["Ares", "Snes9x"],
 		"nes": ["Ares", "Mesen"],
-		"fds": ["Ares", "Mesen"],
 		"gb": ["Ares"],
 		"nbc": ["Ares"],
 		"gba": ["Ares", "mGBA"],
@@ -210,10 +181,6 @@
 		"zso": ["PCSX2"],
 		"m3u": ["DuckStation"],
 		"ecm": ["DuckStation"],
-		"mds": ["DuckStation"],
-		"mdf": ["DuckStation"],
-		"fig": ["Snes9x"],
-		"swc": ["Snes9x"],
-		"gd3": ["Snes9x"]
+		"swc": ["Snes9x"]
 	}
 }
