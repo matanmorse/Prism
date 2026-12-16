@@ -17,8 +17,20 @@ const BigPictureLibrary = () => {
 	});
 
 	useEffect(() => {
-		fetchGames();
+		let cancelled = false;
 		focusSelf();
+
+		(async () => {
+			try {
+				await fetchGames();
+			} catch (err) {
+				if (!cancelled) throw err;
+			}
+		})();
+
+		return () => {
+			cancelled = true;
+		};
 	}, []);
 
 	useEffect(() => {

@@ -22,7 +22,11 @@ const EditSettingsWindow = ({
 		setIsInstalling(true);
 		e.preventDefault();
 		e.currentTarget.blur(); // to force style updates
-		await window.autoInstallService.autoInstallAndConfigure(selectedEmulator);
+		try {
+			await window.autoInstallService.autoInstallAndConfigure(selectedEmulator);
+		} catch (e) {
+			console.error(e);
+		}
 		await refetchEmulators();
 		setHasConfigToggle(!hasConfigToggle);
 		setIsInstalling(false);
@@ -32,7 +36,11 @@ const EditSettingsWindow = ({
 		setIsScanning(true);
 		e.preventDefault();
 		e.currentTarget.blur();
-		await window.scanService.doEmulatorAutoScan(selectedEmulator);
+		try {
+			await window.scanService.doEmulatorAutoScan(selectedEmulator);
+		} catch (e) {
+			console.error(e);
+		}
 		await refetchEmulators();
 		setHasConfigToggle(!hasConfigToggle);
 		setIsScanning(false);
