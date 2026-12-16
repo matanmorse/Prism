@@ -9,9 +9,10 @@ import startup from 'electron-squirrel-startup';
 import { updateElectronApp } from 'update-electron-app';
 import { fileURLToPath } from 'url';
 
+import { validateConfig } from './helpers/validateConfigHelper.js';
 import { createLogger } from './logger.js';
 import { AutoInstallAndConfigure } from './services/autoInstallService.js';
-import {
+import config, {
 	getEmulatorsConfig,
 	getSupportedEmulators,
 	hasSettings,
@@ -74,6 +75,7 @@ const createWindow = () => {
 
 app.whenReady().then(() => {
 	app.setAppUserModelId('Prism');
+	validateConfig(config);
 	createWindow();
 	const handleIpc = (channel, handler) => {
 		ipcMain.handle(channel, async (event, ...args) => {

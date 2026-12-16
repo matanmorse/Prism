@@ -15,18 +15,6 @@ const __dirname = path.dirname(__filename);
 const configRootPath = path.resolve(__dirname, '../../', 'config.json');
 const config = JSON.parse(readFileSync(configRootPath, 'utf-8'));
 
-/* 
-	The config is finnicky and we need to check some conditions to avoid issues.
-	For example, if there is an entry for .mds in fileFormats it will include
-	roms of that format, but if .mds isn't in fileFormatsToSystemIds this will
-	result in undefined when looking up game lists. 
-
-	Check for these sorts of things on startup, warn in prod and error in 
-	dev.
-*/
-const verifyConfig = () => {};
-
-verifyConfig();
 const isDev = () => process.env.NODE_ENVIRONMENT === 'Development';
 
 /* Dynamically load locations of helper exes from bundle/local */
