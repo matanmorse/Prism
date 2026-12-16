@@ -89,7 +89,10 @@ export default function GamepadHandler() {
 			const wasPressed = (i) => prevButtons.current[i];
 
 			// One-shot buttons
-			if (pressed(2) && !wasPressed(2)) navigate('enter');
+			if (pressed(2) && !wasPressed(2)) {
+				console.log('Navigating Enter');
+				navigate('enter');
+			}
 			if (pressed(1) && !wasPressed(1)) {
 				console.log('Navigating back');
 				navigate('back');

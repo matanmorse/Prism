@@ -17,26 +17,25 @@ export default function BigPictureSettingsContent({ selected }) {
 	};
 
 	const DoAutoInstallation = async () => {
-		// setIsInstalling(true);
 		await window.autoInstallService.autoInstallAndConfigure(selected);
 		await refetchEmulators();
 		setHasConfigToggle(!hasConfigToggle);
-		// setIsInstalling(false);
 	};
 
 	const DoAutoScan = async () => {
-		// setIsScanning(true);
 		await window.scanService.doEmulatorAutoScan(selected);
 		await refetchEmulators();
 		setHasConfigToggle(!hasConfigToggle);
-		// setIsScanning(false);
 	};
 
 	const DoManualSelect = async () => {
 		SpatialNavigation.pause();
-		await SetEmulator(selected);
-		setHasConfigToggle(!hasConfigToggle);
-		SpatialNavigation.resume();
+		try {
+			await SetEmulator(selected);
+		} finally {
+			setHasConfigToggle(!hasConfigToggle);
+			SpatialNavigation.resume();
+		}
 	};
 
 	const SetEmulator = async () => {

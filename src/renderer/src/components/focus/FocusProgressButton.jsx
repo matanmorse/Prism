@@ -21,9 +21,12 @@ export default function FocusProgressButton({
 	const onClickWrap = async () => {
 		SpatialNavigation.pause();
 		setIsProgressing(true);
-		await onClick();
-		setIsProgressing(false);
-		SpatialNavigation.resume();
+		try {
+			await onClick();
+		} finally {
+			SpatialNavigation.resume();
+			setIsProgressing(false);
+		}
 	};
 
 	const { focused, ref } = useFocus({ focusKey: focusKey, onEnterPress: onClickWrap });
