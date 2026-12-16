@@ -7,6 +7,7 @@ export function EmulatorProvider({ children }) {
 
 	const refetchEmulators = async () => {
 		const emulatorsData = await window.configService.getEmulatorsConfig();
+		console.log(emulatorsData);
 		setEmulators(emulatorsData);
 	};
 

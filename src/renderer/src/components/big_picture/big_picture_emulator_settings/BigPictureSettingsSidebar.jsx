@@ -58,8 +58,7 @@ const FocusEmulatorOption = ({ emulatorName, selected, setSelected }) => {
 export default function BigPictureSettingsSidebar({ selected, setSelected }) {
 	const { emulators } = useEmulator();
 	const { focusKey, ref } = useFocus({ focusKey: 'EMULATOR_SETTINGS_SIDEBAR' });
-	const firstEmulatorName = emulators?.sort((a, b) => a.prettyName.localeCompare(b.prettyName))[0]
-		?.name;
+	const firstEmulatorName = emulators?.sort((a, b) => a.name.localeCompare(b.name))[0]?.name;
 	const [firstMount, setFirstMounted] = useState(true);
 
 	useEffect(() => {
@@ -75,8 +74,8 @@ export default function BigPictureSettingsSidebar({ selected, setSelected }) {
 				<div className="big-picture-sidebar">
 					<div className="emulator-options-list">
 						{emulators
-							.filter((emulator) => emulator.prettyName !== 'Rom Folder')
-							.sort((a, b) => a.prettyName.localeCompare(b.prettyName))
+							.filter((emulator) => emulator.name !== 'Rom Folder')
+							.sort((a, b) => a.name.localeCompare(b.name))
 							.map((emulator, key) => (
 								<FocusEmulatorOption
 									emulatorName={emulator.name}
