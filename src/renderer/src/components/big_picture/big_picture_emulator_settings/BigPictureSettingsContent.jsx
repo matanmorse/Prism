@@ -11,11 +11,6 @@ export default function BigPictureSettingsContent({ selected }) {
 	const { isEmulatorConfigured, refetchEmulators, emulators } = useEmulator();
 	const { setHasConfigToggle, hasConfigToggle } = useLibrary();
 
-	// const [isInstalling, setIsInstalling] = useState(false);
-	// const [isScanning, setIsScanning] = useState(false);
-	// const autoInstallProgress = useProgress(5000, isInstalling);
-	// const autoScanProgress = useProgress(3000, isScanning);
-
 	const ResetEmulator = async () => {
 		await window.configService.resetSettings(selected);
 		refetchEmulators();

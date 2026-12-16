@@ -2,7 +2,7 @@ import { shell } from 'electron';
 
 import { createLogger, logPath } from '../logger.js';
 import { romStore } from './fileService.js';
-import { metadataCache } from './metadataService.js';
+import { metadataCache, metadataClient } from './metadataService.js';
 
 const log = createLogger('Debug Service');
 const clearCache = (key) => {
@@ -28,4 +28,34 @@ const openLogFile = async () => {
 	}
 };
 
-export { clearCache, clearRoms, openLogFile };
+const spamIGDB = async () => {
+	log.debug('Sending 20 concurrent requests to IGDB');
+	const promises = [];
+	for (let i = 0; i < 20; i++) {
+		promises.push(metadataClient.post('/metadata/igdb', { title: 'Breath of the Wild' }));
+	}
+	const responses = await Promise.all(promises);
+	log.info(responses.map((res) => res.status));
+};
+
+const spamSGDB = async () => {
+	log.debug('Sending 20 concurrent requests to SGDB');
+	const promises = [];
+	for (let i = 0; i < 20; i++) {
+		promises.push(metadataClient.post('/metadata/coverart', { title: 'Breath of the Wild' }));
+	}
+	const responses = await Promise.all(promises);
+	log.info(responses.map((res) => res.status));
+};
+
+const spamRAAPI = async () => {
+	log.debug('Sending 20 concurrent requests to RAAPI');
+	const promises = [];
+	for (let i = 0; i < 20; i++) {
+		promises.push(metadataClient.post('/metadata/gamelists', { systemIds: [1, 20, 30, 40] }));
+	}
+	const responses = await Promise.all(promises);
+	log.info(responses.map((res) => res.status));
+};
+
+export { clearCache, clearRoms, openLogFile, spamIGDB, spamRAAPI, spamSGDB };

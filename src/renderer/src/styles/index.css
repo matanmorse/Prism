@@ -205,18 +205,51 @@ btn-primary.selected.focused {
 	pointer-events: none;
 }
 
-/* Installing - progress bar via background */
-.btn-installing,
-.btn-installing:hover {
+.btn-installing {
+	position: relative;
+	overflow: hidden; /* clips the sliding layer; respects border-radius */
+	isolation: isolate; /* keeps z-index: -1 inside the button */
+	background: rgba(139, 92, 246, 0.1);
+}
+
+.btn-installing::before {
+	content: '';
+	position: absolute;
+	inset: 0;
+	z-index: -1;
+	/* soft glow behind a crisp bright edge on both sides */
 	background: linear-gradient(
-		to right,
-		rgba(139, 92, 246, 0.4) var(--progress, 0%),
-		rgba(139, 92, 246, 0.1) var(--progress, 0%)
-	) !important;
-	border-color: var(--clr-primary-border);
-	color: var(--clr-primary-1);
-	cursor: not-allowed;
-	pointer-events: none;
+		90deg,
+		rgba(139, 92, 246, 0) 0,
+		rgba(139, 92, 246, 0.4) calc(100% - 28px),
+		rgba(125, 113, 169, 0.9) calc(100% - 8px),
+		/* peak */ rgba(139, 92, 246, 0) 100%
+	);
+	will-change: transform;
+	animation: btn-wipe 2.4s infinite;
+}
+
+@keyframes btn-wipe {
+	/* the timing function on a keyframe applies to the segment that follows it */
+	0% {
+		transform: translateX(-100%);
+		animation-timing-function: linear;
+	}
+	50% {
+		transform: translateX(0);
+		animation-timing-function: linear;
+	}
+	100% {
+		transform: translateX(100%);
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.btn-installing::before {
+		animation: none;
+		transform: translateX(0);
+		opacity: 0.5;
+	}
 }
 
 /* Installing - progress bar via background */

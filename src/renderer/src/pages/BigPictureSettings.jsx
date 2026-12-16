@@ -47,6 +47,29 @@ const BigPictureSettings = () => {
 								</div>
 							</div>
 							<div className="library-settings-actions">
+								<label>Test API Throughput/Rate Limiters</label>
+								<div className="button-group">
+									<FocusButton
+										type="primary"
+										onClick={() => window.debugService.testSpamIGDB()}
+									>
+										Spam IGDB
+									</FocusButton>
+									<FocusButton
+										type="primary"
+										onClick={() => window.debugService.testSpamSGDB()}
+									>
+										Spam SGDB
+									</FocusButton>
+									<FocusButton
+										type="primary"
+										onClick={() => window.debugService.testSpamRAAPI()}
+									>
+										Spam RAAPI
+									</FocusButton>
+								</div>
+							</div>
+							<div className="library-settings-actions">
 								<label style={{ color: '#ff8c97' }}>Danger Zone</label>
 								<div className="button-group">
 									<FocusButton

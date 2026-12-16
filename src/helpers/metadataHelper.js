@@ -27,7 +27,7 @@ const getGameLists = async (systemIds) => {
 
 	const missing = systemIds.filter((id) => gameLists[id] === undefined);
 	if (missing.length > 0) {
-		RAAPILog.debug(`Getting missing system IDs: `, missing);
+		RAAPILog.info(`Getting missing system IDs: `, missing);
 		var { data } = await metadataClient.post('/metadata/gamelists', { systemIds: missing });
 		gameLists = { ...gameLists, ...data };
 		metadataCache.set(`gameLists`, gameLists);
@@ -38,14 +38,14 @@ const getGameLists = async (systemIds) => {
 
 const getIGBBMetadata = async (title) => {
 	const { data } = await metadataClient.post('/metadata/igdb', { title });
-	IGDBLog.debug(`[IGDB Helper] Got IGDB Metadata for ${title}`);
+	IGDBLog.info(`[IGDB Helper] Got IGDB Metadata for ${title}`);
 	return data;
 };
 
 /* use steamgriddb to search for the title, then get the cover art for it */
 const getCoverArtFromName = async (title) => {
 	const { data } = await metadataClient.post('/metadata/coverart', { title });
-	SGDBLog.debug(`[SGDB Helper] Got image for ${title}: ${data}`);
+	SGDBLog.info(`[SGDB Helper] Got image for ${title}: ${data}`);
 	return data;
 };
 

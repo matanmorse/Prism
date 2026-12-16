@@ -57,6 +57,9 @@ contextBridge.exposeInMainWorld('debugService', {
 	clearCache: (key) => invoke('clear-cache', key),
 	clearRoms: () => invoke('clear-roms'),
 	openLogFile: () => invoke('open-log'),
+	testSpamIGDB: () => invoke('test-spam-igdb'),
+	testSpamSGDB: () => invoke('test-spam-sgdb'),
+	testSpamRAAPI: () => invoke('test-spam-raapi'),
 });
 
 contextBridge.exposeInMainWorld('ipcRenderer', {

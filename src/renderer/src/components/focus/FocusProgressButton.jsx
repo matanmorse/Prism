@@ -6,12 +6,10 @@ import {
 } from '@noriginmedia/norigin-spatial-navigation';
 
 import useFocus from '../../hooks/useFocus';
-import useProgress from '../../hooks/useProgress';
 
 export default function FocusProgressButton({
 	type,
 	onClick,
-	duration = 3000,
 	disabled = false,
 	large = false,
 	focusOnBack,
@@ -19,7 +17,6 @@ export default function FocusProgressButton({
 	children,
 }) {
 	const [isProgressing, setIsProgressing] = useState(false);
-	const progress = useProgress(duration, isProgressing);
 
 	const onClickWrap = async () => {
 		SpatialNavigation.pause();
@@ -43,7 +40,6 @@ export default function FocusProgressButton({
 	return (
 		<button
 			className={`btn btn-${type} ${large ? 'btn-lg' : ''} ${isProgressing ? 'btn-installing' : ''} focusable ${focused ? 'focused' : ''}`}
-			style={{ '--progress': `${progress}%` }}
 			disabled={isProgressing || disabled}
 			onClick={onClickWrap}
 			ref={ref}

@@ -15,6 +15,10 @@ log.info('Store: ', romStore.path);
 const getGames = async () => {
 	// Get roms from store
 	var roms = romStore.get('roms', []);
+	if (!roms) {
+		log.warn('Roms store returned undefiend');
+		return [];
+	}
 	// add metadata
 	roms = await Promise.all(
 		roms.map(async (rom) => {

@@ -20,7 +20,14 @@ import {
 	resetSettings,
 	setPreferredEmulator,
 } from './services/configService.js';
-import { clearCache as clearCacheDebug, clearRoms, openLogFile } from './services/debugService.js';
+import {
+	clearCache as clearCacheDebug,
+	clearRoms,
+	openLogFile,
+	spamIGDB,
+	spamRAAPI,
+	spamSGDB,
+} from './services/debugService.js';
 import { getGames, removeGame, selectExe, selectRomFolder } from './services/fileService.js';
 import { launchGame } from './services/launchGameService.js';
 import { doEmulatorAutoScan, doRomAutoScan } from './services/scanService.js';
@@ -107,6 +114,9 @@ app.whenReady().then(() => {
 	handleIpc('set-preferred-emulator', (e, romPath, emulatorName) =>
 		setPreferredEmulator(romPath, emulatorName),
 	);
+	handleIpc('test-spam-igdb', () => spamIGDB());
+	handleIpc('test-spam-raapi', () => spamRAAPI());
+	handleIpc('test-spam-sgdb', () => spamSGDB());
 
 	handleIpc('window-minimize', () => win.minimize());
 	handleIpc('window-maximize', () => {
