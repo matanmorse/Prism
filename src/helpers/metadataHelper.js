@@ -1,7 +1,8 @@
 import dotenv from 'dotenv';
 
 import { createLogger } from '../logger.js';
-import { metadataCache, metadataClient } from '../services/metadataService.js';
+import { metadataClient } from '../services/metadataService.js';
+import { metadataCache } from '../stores.js';
 
 dotenv.config({ quiet: true });
 const RAAPILog = createLogger('RAAPI Helper');

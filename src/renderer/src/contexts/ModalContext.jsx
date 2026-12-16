@@ -33,7 +33,6 @@ export function ModalProvider({ children }) {
 
 	const navigate = useNavigate();
 	const { toggle } = useBigPicture();
-
 	const returnFocusKey = useRef(null); // where to return focus to when the modal is closed
 
 	const hasModal = modalStack.length > 0;

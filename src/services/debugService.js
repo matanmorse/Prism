@@ -1,8 +1,9 @@
 import { shell } from 'electron';
 
 import { createLogger, logPath } from '../logger.js';
+import { metadataCache } from '../stores.js';
 import { romStore } from './fileService.js';
-import { metadataCache, metadataClient } from './metadataService.js';
+import { metadataClient } from './metadataService.js';
 
 const log = createLogger('Debug Service');
 const clearCache = (key) => {

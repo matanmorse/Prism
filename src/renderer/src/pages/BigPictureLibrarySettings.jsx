@@ -1,4 +1,4 @@
-import { useEffect } from 'react';
+import { useCallback, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { FocusContext } from '@noriginmedia/norigin-spatial-navigation';
 import { LibrarySquare, ScanSearch } from 'lucide-react';
@@ -68,16 +68,18 @@ export default function BigPictureLibrarySettings() {
 	const { fetchGames, games } = useLibrary();
 	const { hasModal } = useModal();
 
-	useEffect(() => {
-		const handleKeyDown = (e) => {
+	const handleKeyDown = useCallback(
+		(e) => {
 			if (e.key !== 'Escape' || hasModal) return;
 			navigate('/');
-		};
+		},
+		[hasModal, navigate],
+	);
 
+	useEffect(() => {
 		window.addEventListener('keydown', handleKeyDown);
-
 		return () => window.removeEventListener('keydown', handleKeyDown);
-	}, [hasModal]);
+	}, [handleKeyDown]);
 
 	useEffect(() => {
 		fetchGames();

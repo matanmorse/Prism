@@ -1,10 +1,7 @@
 import { useEffect, useState } from 'react';
-import {
-	getCurrentFocusKey,
-	setFocus,
-	SpatialNavigation,
-} from '@noriginmedia/norigin-spatial-navigation';
+import { getCurrentFocusKey, setFocus } from '@noriginmedia/norigin-spatial-navigation';
 
+import { useBigPicture } from '../../contexts/BigPictureContext';
 import useFocus from '../../hooks/useFocus';
 
 export default function FocusProgressButton({
@@ -17,14 +14,15 @@ export default function FocusProgressButton({
 	children,
 }) {
 	const [isProgressing, setIsProgressing] = useState(false);
-
+	const { pauseNavigation, resumeNavigation } = useBigPicture();
 	const onClickWrap = async () => {
-		SpatialNavigation.pause();
+		pauseNavigation();
+		console.log('Pausing');
 		setIsProgressing(true);
 		try {
 			await onClick();
 		} finally {
-			SpatialNavigation.resume();
+			resumeNavigation();
 			setIsProgressing(false);
 		}
 	};

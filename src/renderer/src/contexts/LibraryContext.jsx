@@ -1,5 +1,6 @@
 import { createContext, useContext, useEffect, useState } from 'react';
-import { SpatialNavigation } from '@noriginmedia/norigin-spatial-navigation';
+
+import { useBigPicture } from './BigPictureContext';
 
 const LibraryContext = createContext(null);
 
@@ -11,6 +12,7 @@ export function LibraryProvider({ children }) {
 	const [hasConfigToggle, setHasConfigToggle] = useState(false);
 	const [inGame, setInGame] = useState(false);
 
+	const { pauseNavigation, resumeNavigation } = useBigPicture();
 	/* Get games via IPC */
 	const fetchGames = async () => {
 		const res = await window.fileService.getGames();
@@ -20,8 +22,8 @@ export function LibraryProvider({ children }) {
 
 	// Pause spatial navigation when game is launched, resume when closed
 	useEffect(() => {
-		if (inGame) SpatialNavigation.pause();
-		else SpatialNavigation.resume();
+		if (inGame) pauseNavigation();
+		else resumeNavigation();
 	}, [inGame]);
 
 	return (

@@ -9,7 +9,6 @@ import useFocus from '../hooks/useFocus';
 const BigPictureSettings = () => {
 	const { ref, focusKey } = useFocus({ focusKey: 'SETTINGS_ROOT' });
 	const navigate = useNavigate();
-
 	useEffect(() => {
 		const handleKeyDown = (e) => {
 			if (e.key === 'Escape') navigate('/');

@@ -6,10 +6,22 @@ const BigPictureContext = createContext(null);
 
 export function BigPictureProvider({ children }) {
 	const [isBigPicture, setIsBigPicture] = useState(true);
+	const [isPaused, setIsPaused] = useState(false);
+	const resumeNavigation = () => {
+		console.log('Resuming Navigation');
+		SpatialNavigation.resume();
+		setIsPaused(false);
+	};
+	const pauseNavigation = () => {
+		console.log('Pausing Navigation');
+		SpatialNavigation.pause();
+		setIsPaused(true);
+	};
+
 	const toggle = () => setIsBigPicture((p) => !p);
 	useEffect(() => {
-		if (isBigPicture) SpatialNavigation.resume();
-		else SpatialNavigation.pause();
+		if (isBigPicture) resumeNavigation();
+		else pauseNavigation();
 	}, [isBigPicture]);
 	// TODO: sync to electron so main process knows (e.g. to hide titlebar)
 	//   useEffect(() => {
@@ -17,7 +29,9 @@ export function BigPictureProvider({ children }) {
 	//   }, [isBigPicture]);
 
 	return (
-		<BigPictureContext.Provider value={{ isBigPicture, toggle }}>
+		<BigPictureContext.Provider
+			value={{ isBigPicture, isPaused, toggle, pauseNavigation, resumeNavigation }}
+		>
 			{children}
 		</BigPictureContext.Provider>
 	);

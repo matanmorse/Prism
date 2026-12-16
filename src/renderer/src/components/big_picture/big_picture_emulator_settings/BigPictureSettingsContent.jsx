@@ -1,6 +1,6 @@
-import { SpatialNavigation } from '@noriginmedia/norigin-spatial-navigation';
 import { Download, FolderCogIcon, ScanSearchIcon, X } from 'lucide-react';
 
+import { useBigPicture } from '../../../contexts/BigPictureContext';
 import { useLibrary } from '../../../contexts/LibraryContext';
 import { useEmulator } from '../../../contexts/SharedContext';
 import EmulatorIcon from '../../EmulatorIcon';
@@ -10,7 +10,7 @@ import FocusProgressButton from '../../focus/FocusProgressButton';
 export default function BigPictureSettingsContent({ selected }) {
 	const { isEmulatorConfigured, refetchEmulators, emulators } = useEmulator();
 	const { setHasConfigToggle, hasConfigToggle } = useLibrary();
-
+	const { pauseNavigation, resumeNavigation } = useBigPicture();
 	const ResetEmulator = async () => {
 		await window.configService.resetSettings(selected);
 		refetchEmulators();
@@ -29,12 +29,12 @@ export default function BigPictureSettingsContent({ selected }) {
 	};
 
 	const DoManualSelect = async () => {
-		SpatialNavigation.pause();
+		pauseNavigation();
 		try {
 			await SetEmulator(selected);
 		} finally {
 			setHasConfigToggle(!hasConfigToggle);
-			SpatialNavigation.resume();
+			resumeNavigation();
 		}
 	};
 

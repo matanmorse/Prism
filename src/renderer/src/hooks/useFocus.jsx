@@ -7,6 +7,7 @@ import { useBigPicture } from '../contexts/BigPictureContext';
 
 export default function useFocus(options) {
 	const { isBigPicture } = useBigPicture();
+
 	const result = useFocusable(options);
 	return {
 		...result,

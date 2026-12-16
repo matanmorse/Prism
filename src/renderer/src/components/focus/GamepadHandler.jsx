@@ -1,9 +1,14 @@
 import { useEffect, useRef, useState } from 'react';
 import { useGamepads } from 'react-ts-gamepads';
 
+import { useBigPicture } from '../../contexts/BigPictureContext';
+
 // TODO: Refactor and refine gamepad movement logic, extract into hooks/helpers
 export default function GamepadHandler() {
 	const [gamepads, setGamepads] = useState({});
+	const { isPaused } = useBigPicture();
+	const isPausedRef = useRef(isPaused);
+
 	const holdState = useRef({});
 	const prevButtons = useRef({});
 	const gamepadsRef = useRef({});
@@ -17,9 +22,14 @@ export default function GamepadHandler() {
 	// Keep ref in sync so the effect always sees latest gamepad state
 	// without needing to re-run the effect on every gamepad update
 	gamepadsRef.current = gamepads;
+
 	useGamepads((gp) => setGamepads(gp));
+	useEffect(() => {
+		isPausedRef.current = isPaused;
+	}, [isPaused]);
 
 	function navigate(direction) {
+		if (isPaused) return;
 		const keyMap = {
 			left: 'ArrowLeft',
 			right: 'ArrowRight',
@@ -38,6 +48,7 @@ export default function GamepadHandler() {
 	}
 
 	const handleDirectional = (direction, active) => {
+		if (isPaused) return;
 		const now = Date.now();
 		const state = holdState.current;
 
@@ -89,11 +100,11 @@ export default function GamepadHandler() {
 			const wasPressed = (i) => prevButtons.current[i];
 
 			// One-shot buttons
-			if (pressed(2) && !wasPressed(2)) {
+			if (pressed(2) && !wasPressed(2) && !isPausedRef.current) {
 				console.log('Navigating Enter');
 				navigate('enter');
 			}
-			if (pressed(1) && !wasPressed(1)) {
+			if (pressed(1) && !wasPressed(1) && !isPausedRef.current) {
 				console.log('Navigating back');
 				navigate('back');
 			}

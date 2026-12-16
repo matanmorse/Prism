@@ -4,8 +4,9 @@ import path from 'path';
 
 import withCache from '../caching.js';
 import { createLogger } from '../logger.js';
+import { metadataCache } from '../stores.js';
 import { setEmulatorPath, setRomFolderPath } from './configService.js';
-import { getMetadata, metadataCache } from './metadataService.js';
+import { getMetadata } from './metadataService.js';
 
 const romStore = new ElectronStore();
 const log = createLogger('File Service');

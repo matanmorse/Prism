@@ -5,9 +5,10 @@ import path from 'path';
 
 import withCache from '../caching.js';
 import { createLogger } from '../logger.js';
+import { metadataCache } from '../stores.js';
 import config, { setEmulatorPath } from './configService.js';
 import { romStore } from './fileService.js';
-import { getMetadata, metadataCache } from './metadataService.js';
+import { getMetadata } from './metadataService.js';
 
 const log = createLogger('Scan Service');
 
