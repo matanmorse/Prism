@@ -35,7 +35,6 @@ const FocusEmulatorOption = ({ emulatorName, selected, setSelected }) => {
 
 	useEffect(() => {
 		const handleKeyDown = (e) => {
-			console.log();
 			if (getCurrentFocusKey() === emulatorName && e.key === 'Escape') navigate('/');
 		};
 		window.addEventListener('keydown', handleKeyDown);

@@ -82,7 +82,9 @@ const GameCard = ({ game, size = 1 }) => {
 	/* Get supported emulators based on file extension from configService & determine if any supported emulators are configured */
 	useEffect(() => {
 		CheckGameConfiguredEmulator(fileExtension).then(setHasConfiguredEmulator);
-		window.configService.getSupportedEmulators(fileExtension).then(setSupportedEmulators);
+		window.configService.getSupportedEmulators(fileExtension).then((val) => {
+			setSupportedEmulators(val);
+		});
 	}, [fileExtension, hasConfigToggle]);
 
 	useEffect(() => {

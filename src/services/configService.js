@@ -13,13 +13,9 @@ const log = createLogger('Config Service');
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
-const configRootPath = path.resolve(__dirname, '../../', 'config.json');
-const config = JSON.parse(readFileSync(configRootPath, 'utf-8'));
-
 const newConfigRootPath = path.resolve(__dirname, '../../', 'new_config.json');
 let newConfig = JSON.parse(readFileSync(newConfigRootPath, 'utf-8'));
 newConfig = { ...newConfig, ...buildIndexes(newConfig) };
-log.debug(newConfig);
 
 const isDev = () => process.env.NODE_ENVIRONMENT === 'Development';
 
@@ -87,14 +83,16 @@ const resetRomFolderPath = () => {
 };
 
 const getEmulatorsConfig = () => {
-	var emulators = Object.values(newConfig.emulators);
-
+	var entries = Object.entries(newConfig.emulators);
+	var emulators = newConfig.emulators;
+	var result = [];
 	/* Add paths of emulators, if they exist */
-	for (const emulator of emulators) {
-		emulator.exePath = getEmulatorPath(emulator.name);
+	for (const [key, emulator] of entries) {
+		emulators[key].exePath = getEmulatorPath(emulator.name);
+		result.push(emulators[key]);
 	}
 
-	return emulators;
+	return result;
 };
 
 const getSupportedEmulators = (fileFormat) => {
@@ -116,6 +114,7 @@ const getPreferredEmulator = (romPath) => {
 };
 
 export {
+	newConfig as config,
 	getEmulatorPath,
 	getEmulatorsConfig,
 	getPreferredEmulator,
@@ -132,5 +131,3 @@ export {
 	setRomFolderPath,
 	sevenZipPath,
 };
-
-export default config;

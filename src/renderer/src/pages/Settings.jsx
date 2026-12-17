@@ -14,7 +14,6 @@ const Settings = () => {
 	const { hideModal } = useModal();
 
 	useEffect(() => {
-		console.log('fetching configs');
 		refetchEmulators();
 	}, []);
 
