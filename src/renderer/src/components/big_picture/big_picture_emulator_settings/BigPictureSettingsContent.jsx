@@ -1,6 +1,7 @@
 import { Download, FolderCogIcon, ScanSearchIcon, X } from 'lucide-react';
 
 import { useBigPicture } from '../../../contexts/BigPictureContext';
+import { useConfigContext } from '../../../contexts/ConfigContext';
 import { useLibrary } from '../../../contexts/LibraryContext';
 import { useEmulator } from '../../../contexts/SharedContext';
 import EmulatorIcon from '../../EmulatorIcon';
@@ -10,21 +11,25 @@ import FocusProgressButton from '../../focus/FocusProgressButton';
 export default function BigPictureSettingsContent({ selected }) {
 	const { isEmulatorConfigured, refetchEmulators, emulators } = useEmulator();
 	const { setHasConfigToggle, hasConfigToggle } = useLibrary();
+	const { fetchConfig } = useConfigContext();
 	const { pauseNavigation, resumeNavigation } = useBigPicture();
 	const ResetEmulator = async () => {
 		await window.configService.resetSettings(selected);
-		refetchEmulators();
+		await refetchEmulators();
+		await fetchConfig();
 	};
 
 	const DoAutoInstallation = async () => {
 		await window.autoInstallService.autoInstallAndConfigure(selected);
 		await refetchEmulators();
+		await fetchConfig();
 		setHasConfigToggle(!hasConfigToggle);
 	};
 
 	const DoAutoScan = async () => {
 		await window.scanService.doEmulatorAutoScan(selected);
 		await refetchEmulators();
+		await fetchConfig();
 		setHasConfigToggle(!hasConfigToggle);
 	};
 
@@ -32,6 +37,7 @@ export default function BigPictureSettingsContent({ selected }) {
 		pauseNavigation();
 		try {
 			await SetEmulator(selected);
+			await fetchConfig();
 		} finally {
 			setHasConfigToggle(!hasConfigToggle);
 			resumeNavigation();
@@ -41,6 +47,7 @@ export default function BigPictureSettingsContent({ selected }) {
 	const SetEmulator = async () => {
 		await window.fileService.selectExe(selected);
 		refetchEmulators();
+		await fetchConfig();
 	};
 
 	const formatList = (items) => {

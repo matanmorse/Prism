@@ -14,13 +14,7 @@ import '../styles/GameCard.css';
 
 const GameCard = ({ game, size = 1 }) => {
 	const [isLoading, setIsLoading] = useState(false);
-	const [supportedEmulators, setSupportedEmulators] = useState([]);
-	const [hasConfiguredEmulator, setHasConfiguredEmulator] =
-		useState(
-			true,
-		); /* has an exe been properly configured for an emulator that supports this? */
 	const [isHover, setIsHover] = useState(false);
-
 	const { ref, focused } = useFocus({
 		focusKey: game.path,
 		onFocus: () => {
@@ -34,20 +28,24 @@ const GameCard = ({ game, size = 1 }) => {
 	});
 
 	const { showModal, hideModal } = useModal();
-	const { libraryFilter, titleSearch, hasConfigToggle, fetchGames, setInGame } = useLibrary();
+	const { libraryFilter, titleSearch, fetchGames, setInGame } = useLibrary();
 	const fileExtension = game.path.split('.').at(-1);
 	const { getSupportedEmulatorsNames, hasConfiguredEmulator: hasValidEmulator } =
 		useConfigContext();
-
+	const hasConfiguredEmulator = hasValidEmulator(fileExtension);
+	// console.log(`${game.title} has valid emulator ${hasConfiguredEmulator}`);
+	const supportedEmulators = getSupportedEmulatorsNames(fileExtension);
 	/* Generic launch */
 	const launchGame = async () => {
 		/* Show error if no emulators configured */
+		console.log(hasConfiguredEmulator);
 		if (!hasConfiguredEmulator) {
 			showModal(<NoEmulatorModal fileExtension={fileExtension} hideModal={hideModal} />);
 			return;
 		}
 		/* If >1 emulator supported for this file type, open modal to allow the user to choose emulator to launch with */
 		if (supportedEmulators.length > 1 && !game.preferred_emulator) {
+			console.log(game);
 			showModal(
 				<SelectEmulatorModal
 					romPath={game.path}
@@ -82,11 +80,11 @@ const GameCard = ({ game, size = 1 }) => {
 	};
 
 	/* Get supported emulators based on file extension from configService & determine if any supported emulators are configured */
-	useEffect(() => {
-		const supportedEmulators = getSupportedEmulatorsNames(fileExtension);
-		setHasConfiguredEmulator(hasValidEmulator(fileExtension));
-		setSupportedEmulators(supportedEmulators);
-	}, [fileExtension, hasConfigToggle]);
+	// useEffect(() => {
+	// 	const supportedEmulators = getSupportedEmulatorsNames(fileExtension);
+	// 	setHasConfiguredEmulator(hasValidEmulator(fileExtension));
+	// 	setSupportedEmulators(supportedEmulators);
+	// }, [fileExtension, hasConfigToggle]);
 
 	useEffect(() => {
 		const handler = () => setInGame(false);

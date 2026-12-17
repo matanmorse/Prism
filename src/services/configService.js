@@ -13,7 +13,7 @@ const log = createLogger('Config Service');
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
-const newConfigRootPath = path.resolve(__dirname, '../../', 'new_config.json');
+const newConfigRootPath = path.resolve(__dirname, '../../', 'config.json');
 let config = JSON.parse(readFileSync(newConfigRootPath, 'utf-8'));
 config = { ...config, ...buildIndexes(config) };
 

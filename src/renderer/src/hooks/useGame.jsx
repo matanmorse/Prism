@@ -9,9 +9,9 @@ const useGame = (romPath) => {
 	const [state, setState] = useState({
 		game: {},
 		loading: true,
-		error: null,
 	});
-	const { getSupportedEmulatorsNames, getConfiguredEmulators } = useConfigContext();
+	const { getSupportedEmulatorsNames, getConfiguredEmulators, isEmulatorConfigured } =
+		useConfigContext();
 
 	useEffect(() => {
 		if (!romPath) return;
@@ -43,12 +43,7 @@ const useGame = (romPath) => {
 		load();
 	}, [romPath]);
 
-	const isConfigured = (name) => {
-		return (
-			state.game?.configuredEmulators.some((e) => e.toLowerCase() === name.toLowerCase()) ??
-			false
-		);
-	};
+	const isConfigured = (name) => isEmulatorConfigured(name);
 
 	return { ...state, isConfigured };
 };

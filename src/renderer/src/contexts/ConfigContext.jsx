@@ -7,14 +7,13 @@ export function ConfigProvider({ children }) {
 	const [config, setConfig] = useState({});
 
 	const fetchConfig = async () => {
+		console.log('Fetching Config');
 		setConfig(await window.configService.getConfig());
 	};
 
 	// Names of supported emulators for a file extension
 	const getSupportedEmulatorsNames = (fileExtension) => {
-		console.log(config);
 		if (!config || !config.fileFormats) return [];
-		console.log('here');
 		fileExtension = fileExtension.replace('.', '');
 		if (!Object.hasOwn(config.fileFormats, fileExtension)) return [];
 		const res = config.fileFormats[fileExtension] ?? [];
@@ -47,6 +46,15 @@ export function ConfigProvider({ children }) {
 		return res;
 	};
 
+	const isEmulatorConfigured = (emulatorName) => {
+		// console.log(`Checking if ${emulatorName} is configured`);
+		// console.log(Object.values(config.emulators));
+		return Object.values(config.emulators).some(
+			(emulator) =>
+				emulator.exePath && emulator.name.toLowerCase() === emulatorName.toLowerCase(),
+		);
+	};
+
 	useEffect(() => {
 		fetchConfig();
 	}, []);
@@ -59,6 +67,7 @@ export function ConfigProvider({ children }) {
 				getSupportedEmulatorsNames,
 				getConfiguredEmulators,
 				hasConfiguredEmulator,
+				isEmulatorConfigured,
 			}}
 		>
 			{children}
