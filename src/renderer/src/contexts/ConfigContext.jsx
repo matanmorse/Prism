@@ -12,7 +12,9 @@ export function ConfigProvider({ children }) {
 
 	// Names of supported emulators for a file extension
 	const getSupportedEmulatorsNames = (fileExtension) => {
-		if (!config) return [];
+		console.log(config);
+		if (!config || !config.fileFormats) return [];
+		console.log('here');
 		fileExtension = fileExtension.replace('.', '');
 		if (!Object.hasOwn(config.fileFormats, fileExtension)) return [];
 		const res = config.fileFormats[fileExtension] ?? [];

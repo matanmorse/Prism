@@ -14,9 +14,7 @@ import { AutoInstallAndConfigure } from './services/autoInstallService.js';
 import {
 	getConfig,
 	getEmulatorsConfig,
-	hasSettings,
 	isDev,
-	resetRomFolderPath,
 	resetSettings,
 	setPreferredEmulator,
 } from './services/configService.js';
@@ -28,7 +26,7 @@ import {
 	spamRAAPI,
 	spamSGDB,
 } from './services/debugService.js';
-import { getGames, removeGame, selectExe, selectRomFolder } from './services/fileService.js';
+import { getGames, removeGame, selectExe } from './services/fileService.js';
 import { launchGame } from './services/launchGameService.js';
 import { doEmulatorAutoScan, doRomAutoScan } from './services/scanService.js';
 
@@ -100,11 +98,9 @@ app.whenReady().then(() => {
 	handleIpc('get-config', () => getConfig());
 	handleIpc('select-exe', async (event, emulator) => selectExe(emulator));
 	handleIpc('get-games', async () => getGames());
-	handleIpc('select-rom-folder', async () => selectRomFolder());
-	handleIpc('has-settings', () => hasSettings());
+	// handleIpc('select-rom-folder', async () => selectRomFolder());
 	handleIpc('reset-settings', (e, emulator) => resetSettings(emulator));
 	handleIpc('get-emulators-config', () => getEmulatorsConfig());
-	handleIpc('reset-romfolder', () => resetRomFolderPath());
 	handleIpc('remove-game', (e, toDeletePath) => removeGame(toDeletePath));
 	handleIpc('set-preferred-emulator', (e, romPath, emulatorName) =>
 		setPreferredEmulator(romPath, emulatorName),

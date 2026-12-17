@@ -29,7 +29,6 @@ const raHasherPath = !app.isPackaged
 	: path.join(process.resourcesPath, 'RAHasher.exe');
 
 const getEmulatorPath = (name) => settingsStore.get(`${name.toLowerCase()}-exe-path`);
-const getRomFolderPath = () => settingsStore.get('romfolder-path');
 
 var settingsDir = '';
 
@@ -43,20 +42,10 @@ const resetSettings = (emulatorName) => {
 	resetEmulatorPath(emulatorName.toLowerCase());
 };
 
-/* Whether the user has configured an path for all supported emulators and ROM folder*/
-const hasSettings = () => {
-	return {
-		citra: hasEmulator('citra'),
-		melonds: hasEmulator('melonds'),
-		romFolder: !(getRomFolderPath() === '' || getRomFolderPath() == undefined),
-	};
-};
-
 /* Whether the user has configured a path for the given emulator key*/
 const hasEmulator = (name) => {
 	const emulatorPath = settingsStore.get(`${name.toLowerCase()}-exe-path`);
 	return !(emulatorPath == undefined);
-	// return !(getEmulatorPath(`${name}-exe-path`) === '' || getEmulatorPath(`${name}-exe-path`) == undefined)
 };
 
 const settingsStore = new Store({
@@ -72,16 +61,6 @@ const setEmulatorPath = (name, path) => {
 const resetEmulatorPath = (name) => {
 	log.debug(`resetting path for emulator ${name}`);
 	settingsStore.delete(`${name.toLowerCase()}-exe-path`);
-};
-
-const setRomFolderPath = (value) => {
-	log.debug(`setting rom folder path to ${value}`);
-	settingsStore.set('romfolder-path', value);
-};
-
-const resetRomFolderPath = () => {
-	log.debug('resetting rom folder path');
-	settingsStore.delete('romfolder-path');
 };
 
 const getEmulatorsConfig = () => {
@@ -116,15 +95,11 @@ export {
 	getEmulatorPath,
 	getEmulatorsConfig,
 	getPreferredEmulator,
-	getRomFolderPath,
 	hasEmulator,
-	hasSettings,
 	isDev,
 	raHasherPath,
-	resetRomFolderPath,
 	resetSettings,
 	setEmulatorPath,
 	setPreferredEmulator,
-	setRomFolderPath,
 	sevenZipPath,
 };

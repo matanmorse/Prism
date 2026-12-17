@@ -5,7 +5,7 @@ import path from 'path';
 import withCache from '../caching.js';
 import { createLogger } from '../logger.js';
 import { metadataCache } from '../stores.js';
-import { setEmulatorPath, setRomFolderPath } from './configService.js';
+import { setEmulatorPath } from './configService.js';
 import { getMetadata } from './metadataService.js';
 
 const romStore = new ElectronStore();
@@ -47,14 +47,15 @@ const removeGame = async (toDeletePath) => {
 	romStore.set('roms', roms);
 };
 
-/* Opens dialog to select ROM folder */
-const selectRomFolder = async () => {
-	const result = await dialog.showOpenDialog({
-		title: 'Select ROM Folder',
-		properties: ['openDirectory'],
-	});
-	setRomFolderPath(result.filePaths[0]);
-};
+// TODO: Fix/reimplement.
+// /* Opens dialog to select ROM folder */
+// const selectRomFolder = async () => {
+// 	const result = await dialog.showOpenDialog({
+// 		title: 'Select ROM Folder',
+// 		properties: ['openDirectory'],
+// 	});
+// 	setRomFolderPath(result.filePaths[0]);
+// };
 
 /* Opens file dialog to select an exe for the given emulator key */
 const selectExe = async (emulatorName) => {
@@ -68,4 +69,4 @@ const selectExe = async (emulatorName) => {
 	return result.filePaths[0];
 };
 
-export { getGames, removeGame, romStore, selectExe, selectRomFolder };
+export { getGames, removeGame, romStore, selectExe };
