@@ -18,7 +18,10 @@ export function BigPictureProvider({ children }) {
 		setIsPaused(true);
 	};
 
-	const toggle = () => setIsBigPicture((p) => !p);
+	const toggle = () => {
+		setIsBigPicture((p) => !p);
+		resumeNavigation();
+	};
 	useEffect(() => {
 		if (isBigPicture) resumeNavigation();
 		else pauseNavigation();
