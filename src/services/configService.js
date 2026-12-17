@@ -98,7 +98,7 @@ const getEmulatorsConfig = () => {
 };
 
 const getSupportedEmulators = (fileFormat) => {
-	const res = config.fileFormats[fileFormat.replace('.', '')] ?? [];
+	const res = newConfig.fileFormats[fileFormat.replace('.', '')] ?? [];
 	return res;
 };
 

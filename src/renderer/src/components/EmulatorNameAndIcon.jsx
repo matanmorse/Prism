@@ -1,6 +1,6 @@
 const EmulatorNameAndIcon = ({ emulatorName, size = 3, otherText, vertical = false }) => {
 	const logos = import.meta.glob('../../static/icons/*.svg', { eager: true });
-	const path = `../../static/icons/${emulatorName}-icon.svg`;
+	const path = `../../static/icons/${emulatorName.toLowerCase()}-icon.svg`;
 	const logo = logos[path]?.default || null;
 
 	return (
