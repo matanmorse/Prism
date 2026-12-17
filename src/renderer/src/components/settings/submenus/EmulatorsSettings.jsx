@@ -1,11 +1,11 @@
 import { useState } from 'react';
 
-import { useEmulator } from '../../../contexts/SharedContext';
+import { useConfigContext } from '../../../contexts/ConfigContext';
 import EmulatorNameAndIcon from '../../EmulatorNameAndIcon';
 import EditSettingsWindow from './EditSettingsWindow';
 
 const EmulatorsSettings = ({ resetEmulator, setEmulator, selectedEmulatorExePath }) => {
-	const { emulators } = useEmulator();
+	const emulators = useConfigContext().getAllEmulators();
 	const [selectedEmulator, setSelectedEmulator] = useState('Ares');
 
 	return (

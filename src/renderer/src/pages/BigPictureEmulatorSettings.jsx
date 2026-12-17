@@ -4,13 +4,16 @@ import { Gamepad2 } from 'lucide-react';
 
 import BigPictureSettingsContent from '../components/big_picture/big_picture_emulator_settings/BigPictureSettingsContent';
 import BigPictureSettingsSidebar from '../components/big_picture/big_picture_emulator_settings/BigPictureSettingsSidebar';
+import { useConfigContext } from '../contexts/ConfigContext';
 import useFocus from '../hooks/useFocus';
 
 import '../styles/big_picture/BigPictureEmulatorSettings.css';
 
 export default function BigPictureEmulatorSettings() {
 	const { focusKey, ref } = useFocus({ focusKey: 'EMULATOR_SETTINGS_ROOT' });
-	const [selected, setSelected] = useState('');
+	const { getAllEmulatorNames } = useConfigContext();
+	const allEmulatorNames = getAllEmulatorNames();
+	const [selected, setSelected] = useState(allEmulatorNames[0]);
 
 	return (
 		<FocusContext.Provider value={focusKey}>

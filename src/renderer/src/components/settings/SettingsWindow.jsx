@@ -1,4 +1,4 @@
-import { useEmulator } from '../../contexts/SharedContext';
+import { useConfigContext } from '../../contexts/ConfigContext';
 import EmulatorsSettings from './submenus/EmulatorsSettings';
 import ROMSettingsWindow from './submenus/ROMSettingsWindow';
 
@@ -9,7 +9,7 @@ const SettingsWindow = ({ submenu, ResetEmulator, SetEmulator, SetRomFolder }) =
 	};
 
 	const ActiveWindow = SettingsWindowsRegistries[submenu];
-	const { emulators } = useEmulator();
+	const emulators = useConfigContext().getAllEmulators();
 	const SelectedEmulatorExePath = (emulatorName) => {
 		if (!emulators.find((x) => x.name === emulatorName)) return undefined;
 		return emulators.find((x) => x.name === emulatorName).exePath;

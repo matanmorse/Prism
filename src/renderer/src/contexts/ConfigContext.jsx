@@ -1,71 +1,117 @@
-import { createContext, useContext, useEffect, useState } from 'react';
+import { createContext, useCallback, useContext, useEffect, useState } from 'react';
 
 // contexts/ConfigContext.jsx
 const ConfigContext = createContext(null);
 
 export function ConfigProvider({ children }) {
-	const [config, setConfig] = useState({});
+	const [config, setConfig] = useState(null);
+	const [error, setError] = useState(null);
 
-	const fetchConfig = async () => {
-		console.log('Fetching Config');
-		setConfig(await window.configService.getConfig());
-	};
+	// Fetches and returns; does not set state itself
+	const fetchConfig = useCallback(() => window.configService.getConfig(), []);
 
-	// Names of supported emulators for a file extension
-	const getSupportedEmulatorsNames = (fileExtension) => {
-		if (!config || !config.fileFormats) return [];
-		fileExtension = fileExtension.replace('.', '');
-		if (!Object.hasOwn(config.fileFormats, fileExtension)) return [];
-		const res = config.fileFormats[fileExtension] ?? [];
-		// console.log(`Supported for ${fileExtension}`);
-		// console.log(res);
-
-		return res;
-	};
-
-	// Whether or not an emulator has been validly configured for the given file extension
-	const hasConfiguredEmulator = (fileExtension) => {
-		if (!config) return false;
-		return getConfiguredEmulators(fileExtension).length > 0;
-	};
-
-	// Names of all the validly configured emulators for a file extension
-	const getConfiguredEmulators = (fileExtension) => {
-		if (!config) return [];
-		const supportedNames = getSupportedEmulatorsNames(fileExtension);
-
-		const supportedEmulators = getSupportedEmulatorsNames(fileExtension);
-		if (supportedEmulators.length === 0) return false;
-
-		const emulatorsConfig = Object.values(config.emulators);
-		const res = emulatorsConfig
-			.filter((e) => supportedNames.includes(e.name.toLowerCase()))
-			.filter((e) => e.exePath);
-		// console.log(`Configured emulators for ${fileExtension}`);
-		// console.log(res);
-		return res;
-	};
-
-	const isEmulatorConfigured = (emulatorName) => {
-		// console.log(`Checking if ${emulatorName} is configured`);
-		// console.log(Object.values(config.emulators));
-		return Object.values(config.emulators).some(
-			(emulator) =>
-				emulator.exePath && emulator.name.toLowerCase() === emulatorName.toLowerCase(),
-		);
-	};
+	// Public refresh for consumers
+	const refreshConfig = useCallback(async () => {
+		console.log(await fetchConfig());
+		setConfig(await fetchConfig());
+	}, [fetchConfig]);
 
 	useEffect(() => {
-		fetchConfig();
-	}, []);
+		let cancelled = false;
+		fetchConfig()
+			.then((c) => {
+				if (!cancelled) setConfig(c);
+			})
+			.catch((e) => {
+				if (!cancelled) setError(e);
+			});
+		return () => {
+			cancelled = true;
+		};
+	}, [fetchConfig]);
 
+	// Names of supported emulators for a file extension
+	const getSupportedEmulatorsNames = useCallback(
+		(fileExtension) => {
+			fileExtension = fileExtension.replace('.', '');
+			if (!Object.hasOwn(config.fileFormats, fileExtension)) return [];
+			const res = config.fileFormats[fileExtension] ?? [];
+			return res;
+		},
+		[config?.emulators, config?.fileFormats],
+	);
+
+	// Names of all the validly configured emulators for a file extension
+	const getConfiguredEmulators = useCallback(
+		(fileExtension) => {
+			const supportedNames = getSupportedEmulatorsNames(fileExtension);
+
+			const supportedEmulators = getSupportedEmulatorsNames(fileExtension);
+			if (supportedEmulators.length === 0) return false;
+
+			const emulatorsConfig = Object.values(config.emulators);
+			const res = emulatorsConfig
+				.filter((e) => supportedNames.includes(e.name.toLowerCase()))
+				.filter((e) => e.exePath);
+			// console.log(`Configured emulators for ${fileExtension}`);
+			// console.log(res);
+			return res;
+		},
+		[getSupportedEmulatorsNames, config?.emulators],
+	);
+
+	// Whether or not an emulator has been validly configured for the given file extension
+	const hasConfiguredEmulator = useCallback(
+		(fileExtension) => {
+			return getConfiguredEmulators(fileExtension).length > 0;
+		},
+		[getConfiguredEmulators],
+	);
+
+	const getEmulatorExePath = useCallback(
+		(emulatorName) => {
+			console.log(Object.keys(config.emulators));
+
+			if (!Object.keys(config.emulators).includes(emulatorName.toLowerCase())) {
+				throw new Error(
+					`Cannot get emulator exe path for non-configured emulator ${emulatorName}`,
+				);
+			}
+			return Object.values(config.emulators).find(
+				(e) => emulatorName.toLowerCase() === e.name.toLowerCase(),
+			).exePath;
+		},
+		[config?.emulators],
+	);
+
+	const isEmulatorConfigured = useCallback(
+		(emulatorName) => {
+			return Boolean(getEmulatorExePath(emulatorName));
+		},
+		[getEmulatorExePath],
+	);
+
+	const getAllEmulatorNames = useCallback(() => {
+		return Object.values(config.emulators)
+			.map((e) => e.name)
+			.sort((a, b) => a.localeCompare(b));
+	}, [config?.emulators]);
+
+	const getAllEmulators = useCallback(() => {
+		return Object.values(config.emulators);
+	}, [config?.emulators]);
+
+	if (error) throw error; // surfaces to the nearest error boundary
+	if (!config) return; // Don't render anything until config has loaded
 	return (
 		<ConfigContext.Provider
 			value={{
-				config,
-				fetchConfig,
+				refreshConfig,
 				getSupportedEmulatorsNames,
 				getConfiguredEmulators,
+				getEmulatorExePath,
+				getAllEmulatorNames,
+				getAllEmulators,
 				hasConfiguredEmulator,
 				isEmulatorConfigured,
 			}}

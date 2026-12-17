@@ -7,7 +7,6 @@ import { BigPictureProvider } from './contexts/BigPictureContext.jsx';
 import { ConfigProvider } from './contexts/ConfigContext.jsx';
 import { LibraryProvider } from './contexts/LibraryContext.jsx';
 import { ModalProvider } from './contexts/ModalContext.jsx';
-import { EmulatorProvider } from './contexts/SharedContext.jsx';
 import BigPictureEmulatorSettings from './pages/BigPictureEmulatorSettings.jsx';
 import BigPictureLibrarySettings from './pages/BigPictureLibrarySettings.jsx';
 import BigPictureSettings from './pages/BigPictureSettings.jsx';
@@ -28,26 +27,24 @@ createRoot(document.getElementById('main')).render(
 		<Router>
 			<ConfigProvider>
 				<BigPictureProvider>
-					<EmulatorProvider>
-						<LibraryProvider>
-							<ModalProvider>
-								<Routes>
-									<Route path="/" element={<Layout />}>
-										<Route index element={<App />} />
-										<Route
-											path="/emulator_settings"
-											element={<BigPictureEmulatorSettings />}
-										/>
-										<Route
-											path="/library_settings"
-											element={<BigPictureLibrarySettings />}
-										/>
-										<Route path="/settings" element={<BigPictureSettings />} />
-									</Route>
-								</Routes>
-							</ModalProvider>
-						</LibraryProvider>
-					</EmulatorProvider>
+					<LibraryProvider>
+						<ModalProvider>
+							<Routes>
+								<Route path="/" element={<Layout />}>
+									<Route index element={<App />} />
+									<Route
+										path="/emulator_settings"
+										element={<BigPictureEmulatorSettings />}
+									/>
+									<Route
+										path="/library_settings"
+										element={<BigPictureLibrarySettings />}
+									/>
+									<Route path="/settings" element={<BigPictureSettings />} />
+								</Route>
+							</Routes>
+						</ModalProvider>
+					</LibraryProvider>
 				</BigPictureProvider>
 			</ConfigProvider>
 		</Router>

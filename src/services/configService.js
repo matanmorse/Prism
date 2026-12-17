@@ -36,7 +36,16 @@ app.whenReady().then(() => {
 	settingsDir = path.join(app.getPath('userData'), 'settings');
 });
 
-const getConfig = () => config;
+const getConfig = () => {
+	// Make sure to append dynamic configurations like exe paths.
+	const configCopy = structuredClone(config);
+	for (const key of Object.keys(configCopy.emulators)) {
+		configCopy.emulators[key].exePath = getEmulatorPath(key);
+	}
+	log.debug(`Full config`);
+	log.debug(configCopy);
+	return configCopy;
+};
 
 const resetSettings = (emulatorName) => {
 	resetEmulatorPath(emulatorName.toLowerCase());
