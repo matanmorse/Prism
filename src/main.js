@@ -12,6 +12,7 @@ import { fileURLToPath } from 'url';
 import { createLogger } from './logger.js';
 import { AutoInstallAndConfigure } from './services/autoInstallService.js';
 import {
+	getConfig,
 	getEmulatorsConfig,
 	getSupportedEmulators,
 	hasSettings,
@@ -90,10 +91,14 @@ app.whenReady().then(() => {
 		});
 	};
 
+	// Test IPC
 	handleIpc('ping', () => 'hello from main');
+	// Game launching
 	handleIpc('launchGame', async (event, romPath, emulator, remember) =>
 		launchGame(romPath, emulator, remember),
 	);
+	// Configuration
+	handleIpc('get-config', () => getConfig());
 	handleIpc('select-exe', async (event, emulator) => selectExe(emulator));
 	handleIpc('get-games', async () => getGames());
 	handleIpc('select-rom-folder', async () => selectRomFolder());
@@ -101,23 +106,26 @@ app.whenReady().then(() => {
 	handleIpc('reset-settings', (e, emulator) => resetSettings(emulator));
 	handleIpc('get-emulators-config', () => getEmulatorsConfig());
 	handleIpc('reset-romfolder', () => resetRomFolderPath());
-	handleIpc('autoInstallAndConfigure', async (e, emulatorName) =>
-		AutoInstallAndConfigure(emulatorName),
-	);
 	handleIpc('get-supported-emulators', (e, fileFormat) => getSupportedEmulators(fileFormat));
-	handleIpc('clear-cache', (e, key) => clearCacheDebug(key));
-	handleIpc('clear-roms', () => clearRoms());
-	handleIpc('open-log', () => openLogFile());
-	handleIpc('do-rom-auto-scan', () => doRomAutoScan());
-	handleIpc('do-emulator-auto-scan', (e, emulatorName) => doEmulatorAutoScan(emulatorName));
 	handleIpc('remove-game', (e, toDeletePath) => removeGame(toDeletePath));
 	handleIpc('set-preferred-emulator', (e, romPath, emulatorName) =>
 		setPreferredEmulator(romPath, emulatorName),
 	);
+	// Auto-installation
+	handleIpc('autoInstallAndConfigure', async (e, emulatorName) =>
+		AutoInstallAndConfigure(emulatorName),
+	);
+	// Debug
+	handleIpc('clear-cache', (e, key) => clearCacheDebug(key));
+	handleIpc('clear-roms', () => clearRoms());
+	handleIpc('open-log', () => openLogFile());
 	handleIpc('test-spam-igdb', () => spamIGDB());
 	handleIpc('test-spam-raapi', () => spamRAAPI());
 	handleIpc('test-spam-sgdb', () => spamSGDB());
-
+	// Scanning
+	handleIpc('do-rom-auto-scan', () => doRomAutoScan());
+	handleIpc('do-emulator-auto-scan', (e, emulatorName) => doEmulatorAutoScan(emulatorName));
+	// Window controls
 	handleIpc('window-minimize', () => win.minimize());
 	handleIpc('window-maximize', () => {
 		if (win.isMaximized()) {

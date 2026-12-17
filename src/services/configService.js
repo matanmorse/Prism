@@ -14,8 +14,8 @@ const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
 const newConfigRootPath = path.resolve(__dirname, '../../', 'new_config.json');
-let newConfig = JSON.parse(readFileSync(newConfigRootPath, 'utf-8'));
-newConfig = { ...newConfig, ...buildIndexes(newConfig) };
+let config = JSON.parse(readFileSync(newConfigRootPath, 'utf-8'));
+config = { ...config, ...buildIndexes(config) };
 
 const isDev = () => process.env.NODE_ENVIRONMENT === 'Development';
 
@@ -36,6 +36,8 @@ var settingsDir = '';
 app.whenReady().then(() => {
 	settingsDir = path.join(app.getPath('userData'), 'settings');
 });
+
+const getConfig = () => config;
 
 const resetSettings = (emulatorName) => {
 	resetEmulatorPath(emulatorName);
@@ -83,8 +85,8 @@ const resetRomFolderPath = () => {
 };
 
 const getEmulatorsConfig = () => {
-	var entries = Object.entries(newConfig.emulators);
-	var emulators = newConfig.emulators;
+	var entries = Object.entries(config.emulators);
+	var emulators = config.emulators;
 	var result = [];
 	/* Add paths of emulators, if they exist */
 	for (const [key, emulator] of entries) {
@@ -96,7 +98,7 @@ const getEmulatorsConfig = () => {
 };
 
 const getSupportedEmulators = (fileFormat) => {
-	const res = newConfig.fileFormats[fileFormat.replace('.', '')] ?? [];
+	const res = config.fileFormats[fileFormat.replace('.', '')] ?? [];
 	return res;
 };
 
@@ -114,7 +116,8 @@ const getPreferredEmulator = (romPath) => {
 };
 
 export {
-	newConfig as config,
+	config,
+	getConfig,
 	getEmulatorPath,
 	getEmulatorsConfig,
 	getPreferredEmulator,

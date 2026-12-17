@@ -1,53 +1,57 @@
 // hooks/useGame.jsx
 import { useEffect, useState } from 'react';
 
+import { useConfigContext } from '../contexts/ConfigContext.jsx';
 import { useLibrary } from '../contexts/LibraryContext';
-import { allConfiguredEmulators } from '../utils/gameUtil.js';
 
 const useGame = (romPath) => {
 	const { games } = useLibrary();
 	const [state, setState] = useState({
-		game: null,
+		game: {},
 		loading: true,
 		error: null,
 	});
+	const { getSupportedEmulatorsNames, getConfiguredEmulators } = useConfigContext();
 
 	useEffect(() => {
 		if (!romPath) return;
 
-		const load = async () => {
+		const load = () => {
 			const game = games.find((g) => g.path === romPath);
 			const fileExtension = romPath.split('.').at(-1);
 
-			try {
-				const [supported, configured] = await Promise.all([
-					window.configService.getSupportedEmulators(fileExtension),
-					allConfiguredEmulators(fileExtension),
-				]);
-				const sorted = supported.sort(
-					(a, b) =>
-						configured.some((x) => x.name === b) - configured.some((x) => x.name === a),
-				);
-				setState({
-					game: {
-						...game,
-						fileExtension,
-						supportedEmulators: sorted,
-						configuredEmulators: configured,
-					},
-					loading: false,
-					error: null,
-				});
-			} catch (err) {
-				setState((prev) => ({ ...prev, loading: false, error: err }));
-			}
+			const supported = getSupportedEmulatorsNames(fileExtension);
+			const configured = getConfiguredEmulators(fileExtension);
+			let configuredEmulatorNames = configured.map((x) => x.name);
+			const sorted = supported.sort(
+				(a, b) =>
+					configured.some((x) => x.name === b) - configured.some((x) => x.name === a),
+			);
+			const newState = {
+				game: {
+					...game,
+					fileExtension,
+					supportedEmulators: sorted,
+					configuredEmulators: configuredEmulatorNames,
+				},
+				loading: false,
+				error: null,
+			};
+			console.log(newState);
+			setState(newState);
 		};
 
 		load();
 	}, [romPath]);
 
-	const isConfigured = (name) =>
-		state.game?.configuredEmulators.some((e) => e.name === name) ?? false;
+	const isConfigured = (name) => {
+		console.log(state.game?.configuredEmulators);
+		console.log(name);
+		return (
+			state.game?.configuredEmulators.some((e) => e.toLowerCase() === name.toLowerCase()) ??
+			false
+		);
+	};
 
 	return { ...state, isConfigured };
 };

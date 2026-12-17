@@ -4,7 +4,6 @@ const hasConfiguredEmulator = async (fileExtension) => {
 	if (supportedEmulators.length === 0) return false;
 
 	const emulatorsConfig = await window.configService.getEmulatorsConfig();
-	console.log(emulatorsConfig);
 	return emulatorsConfig
 		.filter((e) => supportedEmulators.includes(e.name.toLowerCase()))
 		.some((e) => e.exePath);

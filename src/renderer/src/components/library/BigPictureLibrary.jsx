@@ -11,7 +11,6 @@ import '../../styles/big_picture/BigPictureLibrary.css';
 
 const BigPictureLibrary = () => {
 	const { games, fetchGames } = useLibrary();
-
 	const { ref, focusKey, focusSelf } = useFocus({
 		focusKey: 'LIBRARY_CAROUSEL',
 	});
@@ -19,7 +18,6 @@ const BigPictureLibrary = () => {
 	useEffect(() => {
 		let cancelled = false;
 		focusSelf();
-
 		(async () => {
 			try {
 				await fetchGames();

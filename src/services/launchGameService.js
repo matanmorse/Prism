@@ -32,7 +32,9 @@ const launchGame = async (romPath, emulator, remember) => {
 			log.debug(`Inferred Emulator ${inferredEmulator.name} for ${romPath}`);
 		}
 		const perEmulatorCLIArgs =
-			Object.values(config.emulators).find((x) => x.name === emulator.name).cliArgs || [];
+			Object.values(config.emulators).find(
+				(x) => x.name.toLowerCase() === emulator.name.toLowerCase(),
+			).cliArgs || [];
 
 		const emulatorPath = getEmulatorPath(emulator.name);
 		if (!emulatorPath) {

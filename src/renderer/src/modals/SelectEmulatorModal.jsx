@@ -35,7 +35,7 @@ const EmulatorSelectOption = ({ name, setSelected, selected, isConfigured }) => 
 const SelectEmulatorModal = ({ romPath, onConfirm, doLaunch = false }) => {
 	const { game, loading, isConfigured } = useGame(romPath);
 	const [selected, setSelected] = useState(game?.preferred_emulator ?? '');
-
+	console.log(game.configuredEmulators);
 	const remember = useRef(null);
 
 	// const launchPressed = () => {

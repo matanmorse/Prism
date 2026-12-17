@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { useEffect } from 'react';
 import { ClipLoader } from 'react-spinners';
 
+import { useConfigContext } from '../contexts/ConfigContext.jsx';
 import { useLibrary } from '../contexts/LibraryContext';
 import { useModal } from '../contexts/ModalContext';
 import useFocus from '../hooks/useFocus.jsx';
@@ -36,6 +37,7 @@ const GameCard = ({ game, size = 1 }) => {
 	const { showModal, hideModal } = useModal();
 	const { libraryFilter, titleSearch, hasConfigToggle, fetchGames, setInGame } = useLibrary();
 	const fileExtension = game.path.split('.').at(-1);
+	const { getSupportedEmulatorsNames } = useConfigContext();
 
 	/* Generic launch */
 	const launchGame = async () => {
@@ -82,9 +84,9 @@ const GameCard = ({ game, size = 1 }) => {
 	/* Get supported emulators based on file extension from configService & determine if any supported emulators are configured */
 	useEffect(() => {
 		CheckGameConfiguredEmulator(fileExtension).then(setHasConfiguredEmulator);
-		window.configService.getSupportedEmulators(fileExtension).then((val) => {
-			setSupportedEmulators(val);
-		});
+		const supportedEmulators = getSupportedEmulatorsNames(fileExtension);
+		// console.log(`Supported emulators for ${game.path} is ${supportedEmulators}`);
+		setSupportedEmulators(supportedEmulators);
 	}, [fileExtension, hasConfigToggle]);
 
 	useEffect(() => {
