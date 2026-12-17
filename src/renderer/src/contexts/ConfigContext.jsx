@@ -12,8 +12,9 @@ export function ConfigProvider({ children }) {
 
 	// Names of supported emulators for a file extension
 	const getSupportedEmulatorsNames = (fileExtension) => {
+		if (!config) return [];
 		fileExtension = fileExtension.replace('.', '');
-
+		if (!Object.hasOwn(config.fileFormats, fileExtension)) return [];
 		const res = config.fileFormats[fileExtension] ?? [];
 		// console.log(`Supported for ${fileExtension}`);
 		// console.log(res);
@@ -23,20 +24,25 @@ export function ConfigProvider({ children }) {
 
 	// Whether or not an emulator has been validly configured for the given file extension
 	const hasConfiguredEmulator = (fileExtension) => {
+		if (!config) return false;
 		return getConfiguredEmulators(fileExtension).length > 0;
 	};
 
 	// Names of all the validly configured emulators for a file extension
 	const getConfiguredEmulators = (fileExtension) => {
+		if (!config) return [];
 		const supportedNames = getSupportedEmulatorsNames(fileExtension);
 
 		const supportedEmulators = getSupportedEmulatorsNames(fileExtension);
 		if (supportedEmulators.length === 0) return false;
 
 		const emulatorsConfig = Object.values(config.emulators);
-		return emulatorsConfig
+		const res = emulatorsConfig
 			.filter((e) => supportedNames.includes(e.name.toLowerCase()))
 			.filter((e) => e.exePath);
+		// console.log(`Configured emulators for ${fileExtension}`);
+		// console.log(res);
+		return res;
 	};
 
 	useEffect(() => {

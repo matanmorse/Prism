@@ -28,7 +28,7 @@ const raHasherPath = !app.isPackaged
 	? path.join(import.meta.dirname, '..', 'resources', 'RAHasher.exe')
 	: path.join(process.resourcesPath, 'RAHasher.exe');
 
-const getEmulatorPath = (name) => settingsStore.get(`${name}-exe-path`);
+const getEmulatorPath = (name) => settingsStore.get(`${name.toLowerCase()}-exe-path`);
 const getRomFolderPath = () => settingsStore.get('romfolder-path');
 
 var settingsDir = '';
@@ -40,21 +40,21 @@ app.whenReady().then(() => {
 const getConfig = () => config;
 
 const resetSettings = (emulatorName) => {
-	resetEmulatorPath(emulatorName);
+	resetEmulatorPath(emulatorName.toLowerCase());
 };
 
 /* Whether the user has configured an path for all supported emulators and ROM folder*/
 const hasSettings = () => {
 	return {
-		citra: hasEmulator('Citra'),
-		melonds: hasEmulator('MelonDS'),
+		citra: hasEmulator('citra'),
+		melonds: hasEmulator('melonds'),
 		romFolder: !(getRomFolderPath() === '' || getRomFolderPath() == undefined),
 	};
 };
 
 /* Whether the user has configured a path for the given emulator key*/
 const hasEmulator = (name) => {
-	const emulatorPath = settingsStore.get(`${name}-exe-path`);
+	const emulatorPath = settingsStore.get(`${name.toLowerCase()}-exe-path`);
 	return !(emulatorPath == undefined);
 	// return !(getEmulatorPath(`${name}-exe-path`) === '' || getEmulatorPath(`${name}-exe-path`) == undefined)
 };
@@ -65,13 +65,13 @@ const settingsStore = new Store({
 });
 
 const setEmulatorPath = (name, path) => {
-	log.debug(`setting ${name} to ${path}`);
-	settingsStore.set(`${name}-exe-path`, path);
+	log.debug(`setting ${name.toLowerCase()} to ${path}`);
+	settingsStore.set(`${name.toLowerCase()}-exe-path`, path);
 };
 
 const resetEmulatorPath = (name) => {
 	log.debug(`resetting path for emulator ${name}`);
-	settingsStore.delete(`${name}-exe-path`);
+	settingsStore.delete(`${name.toLowerCase()}-exe-path`);
 };
 
 const setRomFolderPath = (value) => {
@@ -90,16 +90,11 @@ const getEmulatorsConfig = () => {
 	var result = [];
 	/* Add paths of emulators, if they exist */
 	for (const [key, emulator] of entries) {
-		emulators[key].exePath = getEmulatorPath(emulator.name);
+		emulators[key].exePath = getEmulatorPath(emulator.name.toLowerCase());
 		result.push(emulators[key]);
 	}
 
 	return result;
-};
-
-const getSupportedEmulators = (fileFormat) => {
-	const res = config.fileFormats[fileFormat.replace('.', '')] ?? [];
-	return res;
 };
 
 /* When multiple emulators support a single format, remember which one to use in metadata store */
@@ -122,7 +117,6 @@ export {
 	getEmulatorsConfig,
 	getPreferredEmulator,
 	getRomFolderPath,
-	getSupportedEmulators,
 	hasEmulator,
 	hasSettings,
 	isDev,

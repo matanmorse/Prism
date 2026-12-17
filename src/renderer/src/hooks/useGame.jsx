@@ -37,7 +37,6 @@ const useGame = (romPath) => {
 				loading: false,
 				error: null,
 			};
-			console.log(newState);
 			setState(newState);
 		};
 
@@ -45,8 +44,6 @@ const useGame = (romPath) => {
 	}, [romPath]);
 
 	const isConfigured = (name) => {
-		console.log(state.game?.configuredEmulators);
-		console.log(name);
 		return (
 			state.game?.configuredEmulators.some((e) => e.toLowerCase() === name.toLowerCase()) ??
 			false

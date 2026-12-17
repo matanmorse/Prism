@@ -8,7 +8,6 @@ import { useModal } from '../contexts/ModalContext';
 import useFocus from '../hooks/useFocus.jsx';
 import NoEmulatorModal from '../modals/NoEmulatorModal';
 import SelectEmulatorModal from '../modals/SelectEmulatorModal.jsx';
-import CheckGameConfiguredEmulator from '../utils/gameUtil.js';
 import EmulatorIconList from './library/EmulatorIconList';
 
 import '../styles/GameCard.css';
@@ -37,7 +36,8 @@ const GameCard = ({ game, size = 1 }) => {
 	const { showModal, hideModal } = useModal();
 	const { libraryFilter, titleSearch, hasConfigToggle, fetchGames, setInGame } = useLibrary();
 	const fileExtension = game.path.split('.').at(-1);
-	const { getSupportedEmulatorsNames } = useConfigContext();
+	const { getSupportedEmulatorsNames, hasConfiguredEmulator: hasValidEmulator } =
+		useConfigContext();
 
 	/* Generic launch */
 	const launchGame = async () => {
@@ -83,9 +83,8 @@ const GameCard = ({ game, size = 1 }) => {
 
 	/* Get supported emulators based on file extension from configService & determine if any supported emulators are configured */
 	useEffect(() => {
-		CheckGameConfiguredEmulator(fileExtension).then(setHasConfiguredEmulator);
 		const supportedEmulators = getSupportedEmulatorsNames(fileExtension);
-		// console.log(`Supported emulators for ${game.path} is ${supportedEmulators}`);
+		setHasConfiguredEmulator(hasValidEmulator(fileExtension));
 		setSupportedEmulators(supportedEmulators);
 	}, [fileExtension, hasConfigToggle]);
 

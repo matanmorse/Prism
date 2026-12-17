@@ -28,15 +28,16 @@ const launchGame = async (romPath, emulator, remember) => {
 			const emulators = getEmulatorsFromExtension(fileType);
 			log.info('Inferred emulators: ', emulators);
 			const inferredEmulator = emulators.find((e) => hasEmulator(e.name)); // pick first configured emulator
-			emulator = inferredEmulator;
+			emulator = inferredEmulator.name;
 			log.debug(`Inferred Emulator ${inferredEmulator.name} for ${romPath}`);
 		}
+
 		const perEmulatorCLIArgs =
 			Object.values(config.emulators).find(
-				(x) => x.name.toLowerCase() === emulator.name.toLowerCase(),
+				(x) => x.name.toLowerCase() === emulator.toLowerCase(),
 			).cliArgs || [];
 
-		const emulatorPath = getEmulatorPath(emulator.name);
+		const emulatorPath = getEmulatorPath(emulator);
 		if (!emulatorPath) {
 			setPreferredEmulator(romPath, undefined); // can occur when preferred emulator is deleted, so correct this
 			throw new Error(
@@ -46,7 +47,7 @@ const launchGame = async (romPath, emulator, remember) => {
 		log.info(
 			`Launching game with rom path ${romPath} command ${emulatorPath.split('\\').slice(-1)[0]} ${perEmulatorCLIArgs.join(' ')} ${romPath}`,
 		);
-		const game = spawn(getEmulatorPath(emulator.name), [...perEmulatorCLIArgs, romPath]);
+		const game = spawn(getEmulatorPath(emulator), [...perEmulatorCLIArgs, romPath]);
 
 		game.stdout.setEncoding('utf8');
 

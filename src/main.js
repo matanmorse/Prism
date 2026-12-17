@@ -14,7 +14,6 @@ import { AutoInstallAndConfigure } from './services/autoInstallService.js';
 import {
 	getConfig,
 	getEmulatorsConfig,
-	getSupportedEmulators,
 	hasSettings,
 	isDev,
 	resetRomFolderPath,
@@ -106,7 +105,6 @@ app.whenReady().then(() => {
 	handleIpc('reset-settings', (e, emulator) => resetSettings(emulator));
 	handleIpc('get-emulators-config', () => getEmulatorsConfig());
 	handleIpc('reset-romfolder', () => resetRomFolderPath());
-	handleIpc('get-supported-emulators', (e, fileFormat) => getSupportedEmulators(fileFormat));
 	handleIpc('remove-game', (e, toDeletePath) => removeGame(toDeletePath));
 	handleIpc('set-preferred-emulator', (e, romPath, emulatorName) =>
 		setPreferredEmulator(romPath, emulatorName),
