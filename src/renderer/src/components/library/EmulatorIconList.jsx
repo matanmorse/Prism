@@ -6,7 +6,10 @@ const EmulatorIconList = ({ emulatorNameList }) => {
 			{emulatorNameList.map((emulatorName) => (
 				<img
 					key={emulatorName}
-					src={logos[`../../../static/icons/${emulatorName}-icon.svg`].default || null}
+					src={
+						logos[`../../../static/icons/${emulatorName.toLowerCase()}-icon.svg`]
+							.default || null
+					}
 					alt={`${emulatorName} icon`}
 					className="emulator-icon"
 				/>
