@@ -36,27 +36,17 @@ app.whenReady().then(() => {
 	settingsDir = path.join(app.getPath('userData'), 'settings');
 });
 
+/* Gets the full config object. this includes static configurations like supported emulators, 
+	RAAPI info, etc. as well as dynamic configurations like exe paths and user preferences. */
 const getConfig = () => {
-	// Make sure to append dynamic configurations like exe paths.
 	const configCopy = structuredClone(config);
 	for (const key of Object.keys(configCopy.emulators)) {
 		configCopy.emulators[key].exePath = getEmulatorPath(key);
 	}
-	log.debug(`Full config`);
-	log.debug(configCopy);
 	return configCopy;
 };
 
-const resetSettings = (emulatorName) => {
-	resetEmulatorPath(emulatorName.toLowerCase());
-};
-
-/* Whether the user has configured a path for the given emulator key*/
-const hasEmulator = (name) => {
-	const emulatorPath = settingsStore.get(`${name.toLowerCase()}-exe-path`);
-	return !(emulatorPath == undefined);
-};
-
+// Store for configurable emulator exe paths
 const settingsStore = new Store({
 	name: 'settings',
 	cwd: settingsDir,
@@ -67,22 +57,18 @@ const setEmulatorPath = (name, path) => {
 	settingsStore.set(`${name.toLowerCase()}-exe-path`, path);
 };
 
+const resetSettings = (emulatorName) => {
+	resetEmulatorPath(emulatorName.toLowerCase());
+};
+
 const resetEmulatorPath = (name) => {
 	log.debug(`resetting path for emulator ${name}`);
 	settingsStore.delete(`${name.toLowerCase()}-exe-path`);
 };
 
-const getEmulatorsConfig = () => {
-	var entries = Object.entries(config.emulators);
-	var emulators = config.emulators;
-	var result = [];
-	/* Add paths of emulators, if they exist */
-	for (const [key, emulator] of entries) {
-		emulators[key].exePath = getEmulatorPath(emulator.name.toLowerCase());
-		result.push(emulators[key]);
-	}
-
-	return result;
+const hasEmulator = (name) => {
+	const emulatorPath = settingsStore.get(`${name.toLowerCase()}-exe-path`);
+	return !(emulatorPath == undefined);
 };
 
 /* When multiple emulators support a single format, remember which one to use in metadata store */
@@ -92,6 +78,7 @@ const setPreferredEmulator = (romPath, emulatorName) => {
 	metadata[romPath] = { ...metadata[romPath], preferred_emulator: emulatorName };
 	metadataCache.set('metadata', metadata);
 };
+
 const getPreferredEmulator = (romPath) => {
 	const metadata = metadataCache.get('metadata', undefined);
 	if (!romPath || !metadata) return;
@@ -102,7 +89,6 @@ export {
 	config,
 	getConfig,
 	getEmulatorPath,
-	getEmulatorsConfig,
 	getPreferredEmulator,
 	hasEmulator,
 	isDev,

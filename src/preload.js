@@ -26,7 +26,6 @@ contextBridge.exposeInMainWorld('fileService', {
 contextBridge.exposeInMainWorld('configService', {
 	getConfig: () => invoke('get-config'),
 	resetSettings: (emulatorName) => invoke('reset-settings', emulatorName),
-	getEmulatorsConfig: () => invoke('get-emulators-config'),
 	setPreferredEmulator: (romPath, emulatorName) =>
 		invoke('set-preferred-emulator', romPath, emulatorName),
 });

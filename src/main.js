@@ -11,13 +11,7 @@ import { fileURLToPath } from 'url';
 
 import { createLogger } from './logger.js';
 import { AutoInstallAndConfigure } from './services/autoInstallService.js';
-import {
-	getConfig,
-	getEmulatorsConfig,
-	isDev,
-	resetSettings,
-	setPreferredEmulator,
-} from './services/configService.js';
+import { getConfig, isDev, resetSettings, setPreferredEmulator } from './services/configService.js';
 import {
 	clearCache as clearCacheDebug,
 	clearRoms,
@@ -100,7 +94,6 @@ app.whenReady().then(() => {
 	handleIpc('get-games', async () => getGames());
 	// handleIpc('select-rom-folder', async () => selectRomFolder());
 	handleIpc('reset-settings', (e, emulator) => resetSettings(emulator));
-	handleIpc('get-emulators-config', () => getEmulatorsConfig());
 	handleIpc('remove-game', (e, toDeletePath) => removeGame(toDeletePath));
 	handleIpc('set-preferred-emulator', (e, romPath, emulatorName) =>
 		setPreferredEmulator(romPath, emulatorName),
