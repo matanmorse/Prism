@@ -13,7 +13,7 @@ const EditSettingsWindow = ({
 }) => {
 	const [isInstalling, setIsInstalling] = useState(false);
 	const [isScanning, setIsScanning] = useState(false);
-	const { refetchConfig } = useConfigContext();
+	const { refreshConfig } = useConfigContext();
 	const autoInstallProgress = useProgress(5000, isInstalling);
 	const autoScanProgress = useProgress(3000, isScanning);
 	const { hasConfigToggle, setHasConfigToggle } = useLibrary();
@@ -27,7 +27,7 @@ const EditSettingsWindow = ({
 		} catch (e) {
 			console.error(e);
 		}
-		await refetchConfig();
+		await refreshConfig();
 		setHasConfigToggle(!hasConfigToggle);
 		setIsInstalling(false);
 	};
@@ -41,7 +41,7 @@ const EditSettingsWindow = ({
 		} catch (e) {
 			console.error(e);
 		}
-		await refetchConfig();
+		await refreshConfig();
 		setHasConfigToggle(!hasConfigToggle);
 		setIsScanning(false);
 	};
