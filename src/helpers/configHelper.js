@@ -1,7 +1,23 @@
+import { createLogger } from '../logger.js';
+
+const log = createLogger('Config Helper');
+
 export function buildIndexes({ systems, emulators }) {
 	const extToEmulators = {};
 	const extToSystemKeys = {};
+	const emulatorsToSystemNames = {};
 	const add = (map, ext, value) => (map[ext] ??= new Set()).add(value);
+
+	for (const [emuKey, emu] of Object.entries(emulators)) {
+		for (const systemKey of Object.keys(emu.systems)) {
+			emulatorsToSystemNames[emuKey] = [
+				...(emulatorsToSystemNames[emuKey] || []),
+				systems[systemKey].name,
+			];
+		}
+	}
+
+	log.debug(emulatorsToSystemNames);
 
 	for (const [emuKey, emu] of Object.entries(emulators)) {
 		for (const [sysKey, exts] of Object.entries(emu.systems)) {
@@ -30,5 +46,6 @@ export function buildIndexes({ systems, emulators }) {
 		retroAchievementsSystemNames: Object.values(systems)
 			.filter((s) => s.retroAchievements)
 			.map((s) => s.name),
+		emulatorsToSystemNames: emulatorsToSystemNames,
 	};
 }

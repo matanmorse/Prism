@@ -11,7 +11,8 @@ export default function BigPictureSettingsContent({ selected }) {
 	const { setHasConfigToggle, hasConfigToggle } = useLibrary();
 	const { refreshConfig, isEmulatorConfigured, getEmulatorExePath } = useConfigContext();
 	const { pauseNavigation, resumeNavigation } = useBigPicture();
-	const systemNamesFormatted = 'FIX SYSTEM NAMES';
+	const { emulatorsToSystemNames } = useConfigContext();
+
 	const ResetEmulator = async () => {
 		await window.configService.resetSettings(selected);
 		await refreshConfig();
@@ -45,19 +46,15 @@ export default function BigPictureSettingsContent({ selected }) {
 		await refreshConfig();
 	};
 
-	// TODO: Fix
+	const formatList = (items) => {
+		console.log(items);
+		if (!items?.length) return '';
+		if (items.length === 1) return items[0];
+		if (items.length === 2) return `${items[0]} & ${items[1]}`;
+		return `${items.slice(0, -1).join(', ')} & ${items.at(-1)}`;
+	};
 
-	// const formatList = (items) => {
-	// 	if (!items?.length) return '';
-	// 	if (items.length === 1) return items[0];
-	// 	if (items.length === 2) return `${items[0]} & ${items[1]}`;
-	// 	return `${items.slice(0, -1).join(', ')} & ${items.at(-1)}`;
-	// };
-
-	// const systemNamesFormatted = formatList(
-	// 	emulators?.find((e) => e.name === selected)?.systemNames,
-	// );
-
+	const systemNamesFormatted = formatList(emulatorsToSystemNames[selected.toLowerCase()]);
 	return (
 		<>
 			<div className="settings-header">

@@ -12,7 +12,6 @@ export function ConfigProvider({ children }) {
 
 	// Public refresh for consumers
 	const refreshConfig = useCallback(async () => {
-		console.log(await fetchConfig());
 		setConfig(await fetchConfig());
 	}, [fetchConfig]);
 
@@ -70,8 +69,6 @@ export function ConfigProvider({ children }) {
 
 	const getEmulatorExePath = useCallback(
 		(emulatorName) => {
-			console.log(Object.keys(config.emulators));
-
 			if (!Object.keys(config.emulators).includes(emulatorName.toLowerCase())) {
 				throw new Error(
 					`Cannot get emulator exe path for non-configured emulator ${emulatorName}`,
@@ -103,6 +100,8 @@ export function ConfigProvider({ children }) {
 
 	if (error) throw error; // surfaces to the nearest error boundary
 	if (!config) return; // Don't render anything until config has loaded
+	const emulatorsToSystemNames = config.emulatorsToSystemNames;
+	console.log(config);
 	return (
 		<ConfigContext.Provider
 			value={{
@@ -114,6 +113,7 @@ export function ConfigProvider({ children }) {
 				getAllEmulators,
 				hasConfiguredEmulator,
 				isEmulatorConfigured,
+				emulatorsToSystemNames,
 			}}
 		>
 			{children}
