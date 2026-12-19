@@ -1,4 +1,4 @@
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import { FocusContext } from '@noriginmedia/norigin-spatial-navigation-react';
 
 import { useLibrary } from '../../contexts/LibraryContext';
@@ -11,10 +11,15 @@ import '../../styles/big_picture/BigPictureLibrary.css';
 
 const BigPictureLibrary = () => {
 	const { games, fetchGames } = useLibrary();
+	const [preferredKey, setPreferredKey] = useState(undefined);
 	const { ref, focusKey, focusSelf } = useFocus({
 		focusKey: 'LIBRARY_CAROUSEL',
+		preferredChildFocusKey: preferredKey,
 	});
 
+	useEffect(() => {
+		console.log('Preferred Key:', preferredKey);
+	}, [preferredKey]);
 	useEffect(() => {
 		let cancelled = false;
 		focusSelf();
@@ -36,18 +41,26 @@ const BigPictureLibrary = () => {
 	}, [games.length]);
 
 	return (
-		<FocusContext.Provider value={focusKey}>
+		<>
 			<div className="bg-dots"></div>
 			<div className="big-picture-library">
 				<BigPictureTopbar />
-				<div className="games-carousel" ref={ref}>
-					{games.map((game) => (
-						<GameCard key={game.path} game={game} size={2} />
-					))}
-				</div>
+				<FocusContext.Provider value={focusKey}>
+					<div className="games-carousel" ref={ref}>
+						{games.map((game) => (
+							<GameCard
+								key={game.path}
+								game={game}
+								size={2}
+								setPreferredKey={setPreferredKey}
+							/>
+						))}
+					</div>
+				</FocusContext.Provider>
+
 				<BigPictureBottombar />
 			</div>
-		</FocusContext.Provider>
+		</>
 	);
 };
 

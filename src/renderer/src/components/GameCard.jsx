@@ -12,7 +12,7 @@ import EmulatorIconList from './library/EmulatorIconList';
 
 import '../styles/GameCard.css';
 
-const GameCard = ({ game, size = 1 }) => {
+const GameCard = ({ game, size = 1, setPreferredKey }) => {
 	const [isLoading, setIsLoading] = useState(false);
 	const [isHover, setIsHover] = useState(false);
 
@@ -33,6 +33,10 @@ const GameCard = ({ game, size = 1 }) => {
 	const { ref, focused } = useFocus({
 		focusKey: game.path,
 		onFocus: () => {
+			// When this element is focused, let the carousel know so we can restore to it if needed.
+			console.log('GETTING FOCUS');
+			console.log(game);
+			setPreferredKey(game.path);
 			ref.current?.scrollIntoView({
 				behavior: 'smooth',
 				block: 'nearest', // vertical: only scroll if not visible

@@ -14,12 +14,14 @@ const FocusButton = ({
 	disabled = false,
 	focusable = true,
 	focusOnBack = undefined,
+	onArrowPress = () => true,
 	children,
 }) => {
 	const { focused, ref } = useFocus({
 		focusKey: focusKey ?? undefined,
 		onEnterPress: onClick,
 		focusable: focusable,
+		onArrowPress: onArrowPress,
 	});
 
 	useEffect(() => {
