@@ -47,7 +47,7 @@ const getConfig = () => {
 };
 
 // Store for configurable emulator exe paths
-const settingsStore = new Store({
+export const settingsStore = new Store({
 	name: 'settings',
 	cwd: settingsDir,
 });

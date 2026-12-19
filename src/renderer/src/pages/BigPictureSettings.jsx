@@ -4,10 +4,12 @@ import { FocusContext, setFocus } from '@noriginmedia/norigin-spatial-navigation
 import { Settings } from 'lucide-react';
 
 import FocusButton from '../components/focus/FocusButton';
+import { useConfigContext } from '../contexts/ConfigContext';
 import useFocus from '../hooks/useFocus';
 
 const BigPictureSettings = () => {
 	const { ref, focusKey } = useFocus({ focusKey: 'SETTINGS_ROOT' });
+	const { refreshConfig } = useConfigContext();
 	const navigate = useNavigate();
 	useEffect(() => {
 		const handleKeyDown = (e) => {
@@ -82,7 +84,10 @@ const BigPictureSettings = () => {
 									</FocusButton>
 									<FocusButton
 										type="primary"
-										onClick={() => window.debugService.resetAllEmulators()}
+										onClick={() => {
+											window.debugService.resetAllEmulators();
+											refreshConfig();
+										}}
 									>
 										Reset emulator configuration
 									</FocusButton>

@@ -1,9 +1,8 @@
-import { config } from 'dotenv';
 import { shell } from 'electron';
 
 import { createLogger, logPath } from '../logger.js';
 import { metadataCache } from '../stores.js';
-import { setEmulatorPath } from './configService.js';
+import { config, settingsStore } from './configService.js';
 import { romStore } from './fileService.js';
 import { metadataClient } from './metadataService.js';
 
@@ -63,7 +62,9 @@ const spamRAAPI = async () => {
 
 const resetAllEmulators = () => {
 	log.debug('Resetting all emulators');
-	Object.keys(config.emulators).map((emuKey) => setEmulatorPath(emuKey, undefined));
+	Object.keys(config.emulators).map((emuKey) =>
+		settingsStore.delete(`${emuKey.toLowerCase()}-exe-path`),
+	);
 };
 
 export { clearCache, clearRoms, openLogFile, resetAllEmulators, spamIGDB, spamRAAPI, spamSGDB };
