@@ -1,8 +1,9 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef } from 'react';
 import { FocusContext } from '@noriginmedia/norigin-spatial-navigation-react';
 
 import { useLibrary } from '../../contexts/LibraryContext';
 import useFocus from '../../hooks/useFocus';
+import useSmoothScrollX from '../../hooks/useSmoothScroll';
 import BigPictureBottombar from '../big_picture/BigPictureBottombar';
 import BigPictureTopbar from '../big_picture/BigPictureTopbar';
 import GameCard from '../GameCard';
@@ -11,15 +12,12 @@ import '../../styles/big_picture/BigPictureLibrary.css';
 
 const BigPictureLibrary = () => {
 	const { games, fetchGames } = useLibrary();
-	const [preferredKey, setPreferredKey] = useState(undefined);
 	const { ref, focusKey, focusSelf } = useFocus({
 		focusKey: 'LIBRARY_CAROUSEL',
-		preferredChildFocusKey: preferredKey,
 	});
+	const scrollRef = useRef(null);
+	const scrollToCard = useSmoothScrollX(scrollRef);
 
-	useEffect(() => {
-		console.log('Preferred Key:', preferredKey);
-	}, [preferredKey]);
 	useEffect(() => {
 		let cancelled = false;
 		focusSelf();
@@ -43,7 +41,7 @@ const BigPictureLibrary = () => {
 	return (
 		<>
 			<div className="bg-dots"></div>
-			<div className="big-picture-library">
+			<div className="big-picture-library" ref={scrollRef}>
 				<BigPictureTopbar />
 				<FocusContext.Provider value={focusKey}>
 					<div className="games-carousel" ref={ref}>
@@ -52,7 +50,7 @@ const BigPictureLibrary = () => {
 								key={game.path}
 								game={game}
 								size={2}
-								setPreferredKey={setPreferredKey}
+								scrollToCard={scrollToCard}
 							/>
 						))}
 					</div>
