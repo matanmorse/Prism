@@ -1,13 +1,13 @@
 import { useEffect, useState } from 'react';
 
+import { useConfigContext } from '../../contexts/ConfigContext';
 import { useLibrary } from '../../contexts/LibraryContext';
-import hasConfiguredEmulator from '../../utils/gameUtil';
 
 const LibraryTopbar = () => {
 	const { libraryFilter, setLibraryFilter, titleSearch, setTitleSearch, hasConfigToggle, games } =
 		useLibrary();
 	const [playableGamesCount, setPlayableGamesCount] = useState();
-
+	const { hasConfiguredEmulator } = useConfigContext();
 	const countPlayableGames = async () => {
 		if (!games || games.length === 0) return undefined;
 

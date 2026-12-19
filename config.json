@@ -1,248 +1,150 @@
 {
-	"emulators": [
-		{
+	"systems": {
+		"nes": { "name": "NES/Famicom", "systemId": 7, "retroAchievements": true },
+		"snes": { "name": "SNES/Super Famicom", "systemId": 3, "retroAchievements": true },
+		"n64": { "name": "Nintendo 64", "systemId": 2, "retroAchievements": true },
+		"gb": { "name": "Game Boy", "systemId": 4, "retroAchievements": true },
+		"gbc": { "name": "Game Boy Color", "systemId": 6, "retroAchievements": true },
+		"gba": { "name": "Game Boy Advance", "systemId": 5, "retroAchievements": true },
+		"ds": { "name": "Nintendo DS", "systemId": 18, "retroAchievements": true },
+		"dsi": { "name": "Nintendo DSi", "systemId": null, "retroAchievements": true },
+		"3ds": { "name": "Nintendo 3DS", "systemId": 62, "retroAchievements": false },
+		"gamecube": { "name": "GameCube", "systemId": 16, "retroAchievements": false },
+		"wii": { "name": "Wii", "systemId": 19, "retroAchievements": false },
+		"wiiu": { "name": "Wii U", "systemId": 20, "retroAchievements": false },
+		"switch": { "name": "Nintendo Switch", "systemId": null, "retroAchievements": false },
+		"ps1": { "name": "Playstation", "systemId": 12, "retroAchievements": true },
+		"ps2": { "name": "Playstation 2", "systemId": 21, "retroAchievements": true },
+		"ps3": { "name": "Playstation 3", "systemId": null, "retroAchievements": false },
+		"psp": { "name": "Playstation Portable", "systemId": 41, "retroAchievements": true },
+		"xbox": { "name": "Xbox", "systemId": 22, "retroAchievements": false },
+		"mastersystem": { "name": "Master System", "systemId": null, "retroAchievements": false },
+		"gamegear": { "name": "Game Gear", "systemId": null, "retroAchievements": true },
+		"wonderswan": { "name": "WonderSwan", "systemId": null, "retroAchievements": true },
+		"atari2600": { "name": "Atari 2600", "systemId": null, "retroAchievements": true },
+		"arcade": { "name": "Arcade", "systemId": null, "retroAchievements": true }
+	},
+	"emulators": {
+		"citra": {
 			"name": "Citra",
-			"prettyName": "Citra",
-			"systemNames": ["3DS"],
-			"fileFormats": ["3ds", "cci", "cia", "3dsx"],
+			"systems": { "3ds": ["3ds", "3dsx"] },
 			"installLinks": {
 				"windows": "https://archive.org/download/citra-emu_202403/citra-windows-msvc-20240303-0ff3440_nightly.zip"
 			},
 			"finalExeName": "citra-qt.exe",
 			"cliArgs": ["-f", "-g"]
 		},
-		{
+		"melonds": {
 			"name": "MelonDS",
-			"prettyName": "MelonDS",
-			"systemNames": ["DS"],
-			"fileFormats": ["nds"],
+			"systems": { "ds": ["nds"] },
 			"installLinks": {
 				"windows": "https://melonds.kuribo64.net/downloads/melonDS-1.1-windows-x86_64.zip"
 			},
 			"finalExeName": "melonDS.exe",
 			"cliArgs": ["--fullscreen"]
 		},
-		{
+		"dolphin": {
 			"name": "Dolphin",
-			"prettyName": "Dolphin",
-			"systemNames": ["Wii"],
-			"fileFormats": ["iso", "rvz"],
+			"systems": {
+				"wii": ["iso", "rvz"],
+				"gamecube": ["iso", "rvz"]
+			},
 			"installLinks": {
 				"windows": "https://dl.dolphin-emu.org/releases/2603a/dolphin-2603a-x64.7z"
 			},
 			"finalExeName": "Dolphin.exe"
 		},
-		{
-			"name": "Rom Folder",
-			"prettyName": "Rom Folder",
-			"fileFormats": []
-		},
-		{
+		"rpcs3": {
 			"name": "RPCS3",
-			"prettyName": "RPCS3",
-			"systemNames": ["Playstation 3"],
-			"fileFormats": [],
+			"systems": { "ps3": [] },
 			"installLinks": {
 				"windows": "https://github.com/RPCS3/rpcs3-binaries-win/releases/download/build-e26c80c12908c95301fc7088f778cd499a6fe1ef/rpcs3-v0.0.40-19240-e26c80c1_win64_msvc.7z"
 			},
 			"finalExeName": "rpcs3.exe"
 		},
-		{
+		"ppsspp": {
 			"name": "PPSSPP",
-			"prettyName": "PPSSPP",
-			"systemNames": ["PSP"],
-			"fileFormats": ["iso", "chd", "pbp", "prx"],
+			"systems": { "psp": ["iso", "chd", "pbp"] },
 			"installLinks": {
 				"windows": "https://github.com/hrydgard/ppsspp/releases/download/v1.20.3/PPSSPP-v1.20.3-Windows-x64.zip"
 			},
 			"finalExeName": "PPSSPPWindows64.exe"
 		},
-		{
+		"cemu": {
 			"name": "Cemu",
-			"prettyName": "Cemu",
-			"systemNames": ["Wii U"],
-			"fileFormats": ["wua", "wux", "wud", "rpx"],
+			"systems": { "wiiu": ["wua", "wux", "wud"] },
+			"installLinks": {},
 			"finalExeName": "Cemu.exe"
 		},
-		{
+		"ares": {
 			"name": "Ares",
-			"prettyName": "Ares",
-			"systemNames": ["NES", "SNES", "N64", "GameBoy", "GBA", "Arcade"],
-			"fileFormats": [
-				"cue",
-				"n64",
-				"v64",
-				"z64",
-				"ndd",
-				"sfc",
-				"smc",
-				"nes",
-				"fds",
-				"gb",
-				"nbc",
-				"gba",
-				"smd",
-				"gen",
-				"a26"
-			],
+			"systems": {
+				"nes": ["nes"],
+				"snes": ["sfc", "smc"],
+				"n64": ["n64", "v64", "z64"],
+				"gb": ["gb", "nbc"],
+				"gba": ["gba"],
+				"ps1": ["cue"],
+				"arcade": []
+			},
 			"installLinks": {
 				"windows": "https://github.com/ares-emulator/ares/releases/download/v147/ares-windows-x64.zip"
 			},
 			"finalExeName": "ares.exe",
 			"cliArgs": ["--no-file-prompt", "--fullscreen"]
 		},
-		{
+		"citron": {
 			"name": "Citron",
-			"prettyName": "Citron",
-			"fileFormats": ["xci", "nsp", "nro"],
-			"systemNames": ["Nintendo Switch"],
+			"systems": { "switch": [] },
 			"installLinks": {
 				"windows": "https://github.com/citron-neo/CI/releases/download/nightly-windows/Citron-windows-nightly-9173bdfb2-x64-msvc.zip"
 			},
 			"finalExeName": "citron.exe"
 		},
-		{
+		"pcsx2": {
 			"name": "PCSX2",
-			"prettyName": "PCSX2",
-			"fileFormats": ["iso", "chd", "zso"],
-			"systemNames": ["PlayStation 2"],
+			"systems": { "ps2": ["iso", "chd", "zso"] },
 			"installLinks": {
 				"windows": "https://github.com/PCSX2/pcsx2/releases/download/v2.6.3/pcsx2-v2.6.3-windows-x64-Qt.7z"
 			},
 			"finalExeName": "pcsx2-qt.exe"
 		},
-		{
+		"duckstation": {
 			"name": "DuckStation",
-			"prettyName": "DuckStation",
-			"fileFormats": ["chd", "iso", "m3u"],
-			"systemNames": ["PlayStation 1"],
+			"systems": { "ps1": ["chd", "iso", "m3u"] },
 			"installLinks": {
 				"windows": "https://github.com/stenzek/duckstation/releases/download/latest/duckstation-windows-x64-release.zip"
 			},
 			"finalExeName": "duckstation-qt-x64-ReleaseLTCG.exe"
 		},
-		{
+		"snes9x": {
 			"name": "Snes9x",
-			"prettyName": "Snes9x",
-			"fileFormats": ["smc", "sfc"],
-			"systemNames": ["SNES"],
+			"systems": { "snes": ["smc", "sfc"] },
 			"installLinks": {
 				"windows": "https://dl.emulator-zone.com/download.php/emulators/snes/snes9x/snes9x-1.62.3-win32-x64.zip"
 			},
-			"finalExeName": "snes9x-x64.exe",
-			"cliArgs": [""]
+			"finalExeName": "snes9x-x64.exe"
 		},
-		{
+		"mesen": {
 			"name": "Mesen",
-			"prettyName": "Mesen",
-			"fileFormats": ["nes", "fds"],
-			"systemNames": ["NES", "SNES", "GameBoy", "GBA", "Master System", "WonderSwan"],
+			"systems": {
+				"nes": ["nes"],
+				"snes": [],
+				"gb": [],
+				"gba": [],
+				"mastersystem": [],
+				"wonderswan": []
+			},
 			"installLinks": {
 				"windows": "https://github.com/SourMesen/Mesen2/releases/download/2.1.1/Mesen_2.1.1_Windows.zip"
 			},
 			"finalExeName": "Mesen.exe"
 		},
-		{
+		"mgba": {
 			"name": "mGBA",
-			"prettyName": "mGBA",
-			"fileFormats": ["gba"],
-			"systemNames": ["GBA"],
+			"systems": { "gba": ["gba"] },
+			"installLinks": {},
 			"finalExeName": "mGBA.exe"
 		}
-	],
-	"fileFormats": {
-		"3ds": ["Citra"],
-		"3dsx": ["Citra"],
-		"nds": ["MelonDS"],
-		"iso": ["Dolphin", "PPSSPP", "PCSX2", "DuckStation"],
-		"rvz": ["Dolphin"],
-		"chd": ["PPSSPP", "PCSX2", "DuckStation"],
-		"pbp": ["PPSSPP", "DuckStation"],
-		"wua": ["Cemu"],
-		"wux": ["Cemu"],
-		"wud": ["Cemu"],
-		"cue": ["Ares"],
-		"n64": ["Ares"],
-		"v64": ["Ares"],
-		"z64": ["Ares"],
-		"ndd": ["Ares"],
-		"sfc": ["Ares", "Snes9x"],
-		"smc": ["Ares", "Snes9x"],
-		"nes": ["Ares", "Mesen"],
-		"gb": ["Ares"],
-		"nbc": ["Ares"],
-		"gba": ["Ares", "mGBA"],
-		"smd": ["Ares"],
-		"gen": ["Ares"],
-		"a26": ["Ares"],
-		"xci": ["Citron"],
-		"nsp": ["Citron"],
-		"nro": ["Citron"],
-		"zso": ["PCSX2"],
-		"m3u": ["DuckStation"],
-		"ecm": ["DuckStation"],
-		"swc": ["Snes9x"]
-	},
-	"fileFormatsToSystemIds": {
-		"3ds": [62],
-		"cci": [62],
-		"cia": [62],
-		"3dsx": [62],
-		"nds": [18],
-		"srl": [18],
-		"iso": [16, 19, 41, 21, 12],
-		"rvz": [16, 19],
-		"gcz": [16, 19],
-		"gcm": [16, 19],
-		"wia": [16, 19],
-		"ciso": [16, 19],
-		"dol": [16, 19],
-		"elf": [16, 19, 41],
-		"wbfs": [19],
-		"wad": [19],
-		"cso": [41, 21],
-		"chd": [41, 21, 12],
-		"pbp": [41, 12],
-		"prx": [41],
-		"wua": [20],
-		"wux": [20],
-		"wud": [20],
-		"rpx": [20],
-		"n64": [2],
-		"v64": [2],
-		"z64": [2],
-		"sfc": [3],
-		"smc": [3],
-		"fig": [3],
-		"swc": [3],
-		"gd3": [3],
-		"nes": [7],
-		"fds": [7],
-		"gb": [4],
-		"nbc": [4],
-		"gba": [5],
-		"zso": [21],
-		"m3u": [12],
-		"ecm": [12],
-		"mds": [12],
-		"mdf": [12],
-		"cue": [12]
-	},
-	"systemNamesToSystemIds": {
-		"Nintendo 64": 2,
-		"SNES/Super Famicom": 3,
-		"Game Boy": 4,
-		"Game Boy Advance": 5,
-		"Game Boy Color": 6,
-		"NES/Famicom": 7,
-		"Playstation": 12,
-		"GameCube": 16,
-		"Nintendo DS": 18,
-		"Wii": 19,
-		"Wii U": 20,
-		"Playstation 2": 21,
-		"Xbox": 22,
-		"Playstation Portable": 41,
-		"Nintendo 3DS": 62
 	}
 }

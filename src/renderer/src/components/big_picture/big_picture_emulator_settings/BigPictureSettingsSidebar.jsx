@@ -7,11 +7,12 @@ import {
 	setFocus,
 } from '@noriginmedia/norigin-spatial-navigation';
 
-import { useEmulator } from '../../../contexts/SharedContext';
+import { useConfigContext } from '../../../contexts/ConfigContext';
 import useFocus from '../../../hooks/useFocus';
 import EmulatorNameAndIcon from '../../EmulatorNameAndIcon';
 
 const FocusEmulatorOption = ({ emulatorName, selected, setSelected }) => {
+	const { isEmulatorConfigured } = useConfigContext();
 	const { focused, ref } = useFocus({
 		focusKey: emulatorName,
 		onFocus: () => {
@@ -30,12 +31,10 @@ const FocusEmulatorOption = ({ emulatorName, selected, setSelected }) => {
 		},
 	});
 
-	const { isEmulatorConfigured } = useEmulator();
 	const navigate = useNavigate();
 
 	useEffect(() => {
 		const handleKeyDown = (e) => {
-			console.log();
 			if (getCurrentFocusKey() === emulatorName && e.key === 'Escape') navigate('/');
 		};
 		window.addEventListener('keydown', handleKeyDown);
@@ -56,30 +55,29 @@ const FocusEmulatorOption = ({ emulatorName, selected, setSelected }) => {
 };
 
 export default function BigPictureSettingsSidebar({ selected, setSelected }) {
-	const { emulators } = useEmulator();
+	const { getAllEmulatorNames } = useConfigContext();
 	const { focusKey, ref } = useFocus({ focusKey: 'EMULATOR_SETTINGS_SIDEBAR' });
-	const firstEmulatorName = emulators?.sort((a, b) => a.prettyName.localeCompare(b.prettyName))[0]
-		?.name;
+	const emulatorNames = getAllEmulatorNames();
+	const firstEmulatorName = emulatorNames[0];
 	const [firstMount, setFirstMounted] = useState(true);
 
 	useEffect(() => {
 		if (firstMount && firstEmulatorName) {
-			setFocus(firstEmulatorName);
 			setFirstMounted(false);
+			setFocus(firstEmulatorName);
 		}
-	}, [emulators]);
+	}, [firstEmulatorName]);
 
 	return (
 		<FocusContext.Provider value={focusKey}>
 			<div className="big-picture-sidebar-padding" ref={ref}>
 				<div className="big-picture-sidebar">
 					<div className="emulator-options-list">
-						{emulators
-							.filter((emulator) => emulator.prettyName !== 'Rom Folder')
-							.sort((a, b) => a.prettyName.localeCompare(b.prettyName))
-							.map((emulator, key) => (
+						{emulatorNames
+							.sort((a, b) => a.localeCompare(b))
+							.map((name, key) => (
 								<FocusEmulatorOption
-									emulatorName={emulator.name}
+									emulatorName={name}
 									selected={selected}
 									setSelected={setSelected}
 									key={key}

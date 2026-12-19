@@ -2,50 +2,54 @@ import { useState } from 'react';
 import { useEffect } from 'react';
 import { ClipLoader } from 'react-spinners';
 
+import { useConfigContext } from '../contexts/ConfigContext.jsx';
 import { useLibrary } from '../contexts/LibraryContext';
 import { useModal } from '../contexts/ModalContext';
 import useFocus from '../hooks/useFocus.jsx';
 import NoEmulatorModal from '../modals/NoEmulatorModal';
 import SelectEmulatorModal from '../modals/SelectEmulatorModal.jsx';
-import CheckGameConfiguredEmulator from '../utils/gameUtil.js';
 import EmulatorIconList from './library/EmulatorIconList';
 
 import '../styles/GameCard.css';
 
-const GameCard = ({ game, size = 1 }) => {
+const GameCard = ({ game, size = 1, scrollToCard }) => {
 	const [isLoading, setIsLoading] = useState(false);
-	const [supportedEmulators, setSupportedEmulators] = useState([]);
-	const [hasConfiguredEmulator, setHasConfiguredEmulator] =
-		useState(
-			true,
-		); /* has an exe been properly configured for an emulator that supports this? */
 	const [isHover, setIsHover] = useState(false);
+
+	const { showModal, hideModal } = useModal();
+	const { libraryFilter, titleSearch, fetchGames, setInGame } = useLibrary();
+	const { getSupportedEmulatorsNames, hasConfiguredEmulator: hasValidEmulator } =
+		useConfigContext();
+	const fileExtension = game.path.split('.').at(-1);
+	const hasConfiguredEmulator = hasValidEmulator(fileExtension);
+
+	// don't render until game has finished fetching or if it is filtered out
+	const hidden =
+		!game ||
+		(libraryFilter === 'needs_config' && hasConfiguredEmulator) ||
+		(libraryFilter === 'playable' && !hasConfiguredEmulator) ||
+		!game.title.toLowerCase().includes(titleSearch.toLowerCase());
 
 	const { ref, focused } = useFocus({
 		focusKey: game.path,
-		onFocus: () => {
-			ref.current?.scrollIntoView({
-				behavior: 'smooth',
-				block: 'nearest', // vertical: only scroll if not visible
-				inline: 'center', // horizontal: center the card
-			});
-		},
+		onFocus: () => scrollToCard?.(ref.current),
 		onEnterPress: () => launchGame(),
+		focusable: !hidden,
 	});
 
-	const { showModal, hideModal } = useModal();
-	const { libraryFilter, titleSearch, hasConfigToggle, fetchGames, setInGame } = useLibrary();
-	const fileExtension = game.path.split('.').at(-1);
+	const supportedEmulators = getSupportedEmulatorsNames(fileExtension);
 
 	/* Generic launch */
 	const launchGame = async () => {
 		/* Show error if no emulators configured */
+		console.log(hasConfiguredEmulator);
 		if (!hasConfiguredEmulator) {
 			showModal(<NoEmulatorModal fileExtension={fileExtension} hideModal={hideModal} />);
 			return;
 		}
 		/* If >1 emulator supported for this file type, open modal to allow the user to choose emulator to launch with */
 		if (supportedEmulators.length > 1 && !game.preferred_emulator) {
+			console.log(game);
 			showModal(
 				<SelectEmulatorModal
 					romPath={game.path}
@@ -79,60 +83,46 @@ const GameCard = ({ game, size = 1 }) => {
 		fetchGames(); // if remember is ticked, games config changes, so we need to refetch.
 	};
 
-	/* Get supported emulators based on file extension from configService & determine if any supported emulators are configured */
-	useEffect(() => {
-		CheckGameConfiguredEmulator(fileExtension).then(setHasConfiguredEmulator);
-		window.configService.getSupportedEmulators(fileExtension).then(setSupportedEmulators);
-	}, [fileExtension, hasConfigToggle]);
-
 	useEffect(() => {
 		const handler = () => setInGame(false);
 		const wrapper = window.ipcRenderer.on(`${game.path}-in-game`, handler);
 		return () => window.ipcRenderer.off(`${game.path}-in-game`, wrapper);
 	}, []);
 
-	if (
-		!game ||
-		(libraryFilter === 'needs_config' && hasConfiguredEmulator) ||
-		(libraryFilter === 'playable' && !hasConfiguredEmulator) ||
-		!game.title.toLowerCase().includes(titleSearch.toLowerCase())
-	)
-		return; // don't render until game has finished fetching or if it is filtered out
-	else
-		return (
-			<>
-				<div
-					className={`game-card-wrapper ${focused ? 'focused' : ''}`}
-					style={{ '--game-card-size': `${size * 180}px` }}
-					onMouseEnter={() => setIsHover(true)}
-					onMouseLeave={() => setIsHover(false)}
-					onClick={launchGame}
-					data-title={game.name}
-					ref={ref}
-				>
-					<div className={`invis-box ${isHover && 'visible'}`}>
-						<EmulatorIconList
-							emulatorNameList={
-								game.preferred_emulator
-									? [game.preferred_emulator]
-									: supportedEmulators
-							}
-						/>
-					</div>
-					<div
-						className="game-card-image-wrapper"
-						style={{ backgroundImage: `url(${game.coverArt})` }}
-					>
-						{isLoading && (
-							<ClipLoader className="game-card-loader" size={60} color="blue" />
-						)}
-						{!game.name && (
-							<p style={{ textWrap: 'wrap', wordBreak: 'break-word' }}>{game.path}</p>
-						)}
-					</div>
+	if (hidden) return;
+
+	return (
+		<>
+			<div
+				className={`game-card-wrapper ${focused ? 'focused' : ''}`}
+				style={{ '--game-card-size': `${size * 180}px` }}
+				onMouseEnter={() => setIsHover(true)}
+				onMouseLeave={() => setIsHover(false)}
+				onClick={launchGame}
+				data-title={game.name}
+				ref={ref}
+			>
+				<div className={`invis-box ${isHover && 'visible'}`}>
+					<EmulatorIconList
+						emulatorNameList={
+							game.preferred_emulator ? [game.preferred_emulator] : supportedEmulators
+						}
+					/>
 				</div>
-			</>
-		);
+				<div
+					className="game-card-image-wrapper"
+					style={{ backgroundImage: `url(${game.coverArt})` }}
+				>
+					{isLoading && (
+						<ClipLoader className="game-card-loader" size={60} color="blue" />
+					)}
+					{!game.name && (
+						<p style={{ textWrap: 'wrap', wordBreak: 'break-word' }}>{game.path}</p>
+					)}
+				</div>
+			</div>
+		</>
+	);
 };
 
 export default GameCard;

@@ -8,11 +8,11 @@ import {
 	sanitizeRomName,
 } from '../helpers/metadataHelper.js';
 import { createLogger } from '../logger.js';
-import config from './configService.js';
+import { config } from './configService.js';
 
 const log = createLogger('Metadata Service');
 
-const fileEndingsToSystemID = config.fileEndingsToSystemID;
+const fileEndingsToSystemID = config.fileFormatsToSystemIds;
 
 const metadataClient = axios.create({
 	baseURL: process.env.METADATA_SERVER_URL ?? 'https://prism.matanmorse.dev',

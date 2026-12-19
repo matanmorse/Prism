@@ -1,8 +1,9 @@
-import { useEffect } from 'react';
+import { useEffect, useRef } from 'react';
 import { FocusContext } from '@noriginmedia/norigin-spatial-navigation-react';
 
 import { useLibrary } from '../../contexts/LibraryContext';
 import useFocus from '../../hooks/useFocus';
+import useSmoothScrollX from '../../hooks/useSmoothScroll';
 import BigPictureBottombar from '../big_picture/BigPictureBottombar';
 import BigPictureTopbar from '../big_picture/BigPictureTopbar';
 import GameCard from '../GameCard';
@@ -11,15 +12,15 @@ import '../../styles/big_picture/BigPictureLibrary.css';
 
 const BigPictureLibrary = () => {
 	const { games, fetchGames } = useLibrary();
-
 	const { ref, focusKey, focusSelf } = useFocus({
 		focusKey: 'LIBRARY_CAROUSEL',
 	});
+	const scrollRef = useRef(null);
+	const scrollToCard = useSmoothScrollX(scrollRef);
 
 	useEffect(() => {
 		let cancelled = false;
 		focusSelf();
-
 		(async () => {
 			try {
 				await fetchGames();
@@ -38,18 +39,26 @@ const BigPictureLibrary = () => {
 	}, [games.length]);
 
 	return (
-		<FocusContext.Provider value={focusKey}>
+		<>
 			<div className="bg-dots"></div>
-			<div className="big-picture-library">
+			<div className="big-picture-library" ref={scrollRef}>
 				<BigPictureTopbar />
-				<div className="games-carousel" ref={ref}>
-					{games.map((game) => (
-						<GameCard key={game.path} game={game} size={2} />
-					))}
-				</div>
+				<FocusContext.Provider value={focusKey}>
+					<div className="games-carousel" ref={ref}>
+						{games.map((game) => (
+							<GameCard
+								key={game.path}
+								game={game}
+								size={2}
+								scrollToCard={scrollToCard}
+							/>
+						))}
+					</div>
+				</FocusContext.Provider>
+
 				<BigPictureBottombar />
 			</div>
-		</FocusContext.Provider>
+		</>
 	);
 };
 

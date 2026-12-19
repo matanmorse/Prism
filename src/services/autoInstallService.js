@@ -9,14 +9,14 @@ import path from 'path';
 import { pipeline } from 'stream/promises';
 
 import { createLogger } from '../logger.js';
-import config, { setEmulatorPath, sevenZipPath } from '../services/configService.js';
+import { config, setEmulatorPath, sevenZipPath } from '../services/configService.js';
 
 const log = createLogger('AutoInstall Service');
 const EMULATORS_DIR = path.join(app.getPath('userData'), 'emulators');
 
 const AutoInstallAndConfigure = async (emulatorName) => {
 	// Get the emulator's download link from the config file
-	const emulator = config.emulators.find((x) => x.name === emulatorName);
+	const emulator = Object.values(config.emulators).find((x) => x.name === emulatorName);
 
 	// check if emulator has install link
 	if (!emulator || !emulator.installLinks || !emulator.installLinks.windows) {

@@ -3,37 +3,37 @@ import { useEffect } from 'react';
 
 import SettingsSidebar from '../components/settings/SettingsSidebar';
 import SettingsWindow from '../components/settings/SettingsWindow';
+import { useConfigContext } from '../contexts/ConfigContext';
 import { useModal } from '../contexts/ModalContext';
-import { useEmulator } from '../contexts/SharedContext';
 
 import '../styles/Settings.css';
 
 const Settings = () => {
 	const [submenu, setSubMenu] = useState('emulators');
-	const { emulators, refetchEmulators } = useEmulator();
+	const { getAllEmulators, refreshConfig } = useConfigContext();
 	const { hideModal } = useModal();
+	const emulators = getAllEmulators();
 
 	useEffect(() => {
-		console.log('fetching configs');
-		refetchEmulators();
+		refreshConfig();
 	}, []);
 
 	const ResetEmulator = async (e, emulatorName) => {
 		e.preventDefault();
 		await window.configService.resetSettings(emulatorName);
-		refetchEmulators();
+		refreshConfig();
 	};
 
 	const SetEmulator = async (e, emulatorName) => {
 		e.preventDefault();
 		await window.fileService.selectExe(emulatorName);
-		refetchEmulators();
+		refreshConfig();
 	};
 
 	const SetRomFolder = async (e) => {
 		e.preventDefault();
 		await window.fileService.selectRomFolder();
-		refetchEmulators();
+		refreshConfig();
 	};
 
 	return (

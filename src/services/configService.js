@@ -4,6 +4,7 @@ import { readFileSync } from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
 
+import { buildIndexes } from '../helpers/configHelper.js';
 import { createLogger } from '../logger.js';
 import { metadataCache } from '../stores.js';
 
@@ -12,8 +13,9 @@ const log = createLogger('Config Service');
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
-const configRootPath = path.resolve(__dirname, '../../', 'config.json');
-const config = JSON.parse(readFileSync(configRootPath, 'utf-8'));
+const newConfigRootPath = path.resolve(__dirname, '../../', 'config.json');
+let config = JSON.parse(readFileSync(newConfigRootPath, 'utf-8'));
+config = { ...config, ...buildIndexes(config) };
 
 const isDev = () => process.env.NODE_ENVIRONMENT === 'Development';
 
@@ -26,8 +28,7 @@ const raHasherPath = !app.isPackaged
 	? path.join(import.meta.dirname, '..', 'resources', 'RAHasher.exe')
 	: path.join(process.resourcesPath, 'RAHasher.exe');
 
-const getEmulatorPath = (name) => settingsStore.get(`${name}-exe-path`);
-const getRomFolderPath = () => settingsStore.get('romfolder-path');
+const getEmulatorPath = (name) => settingsStore.get(`${name.toLowerCase()}-exe-path`);
 
 var settingsDir = '';
 
@@ -35,84 +36,39 @@ app.whenReady().then(() => {
 	settingsDir = path.join(app.getPath('userData'), 'settings');
 });
 
-const resetSettings = (emulatorName) => {
-	resetEmulatorPath(emulatorName);
+/* Gets the full config object. this includes static configurations like supported emulators, 
+	RAAPI info, etc. as well as dynamic configurations like exe paths and user preferences. */
+const getConfig = () => {
+	const configCopy = structuredClone(config);
+	for (const key of Object.keys(configCopy.emulators)) {
+		configCopy.emulators[key].exePath = getEmulatorPath(key);
+	}
+	return configCopy;
 };
 
-/* Whether the user has configured an path for all supported emulators and ROM folder*/
-const hasSettings = () => {
-	return {
-		citra: hasEmulator('Citra'),
-		melonds: hasEmulator('MelonDS'),
-		romFolder: !(getRomFolderPath() === '' || getRomFolderPath() == undefined),
-	};
-};
-
-/* Whether the user has configured a path for the given emulator key*/
-const hasEmulator = (name) => {
-	const emulatorPath = settingsStore.get(`${name}-exe-path`);
-	return !(emulatorPath == undefined);
-	// return !(getEmulatorPath(`${name}-exe-path`) === '' || getEmulatorPath(`${name}-exe-path`) == undefined)
-};
-
+// Store for configurable emulator exe paths
 const settingsStore = new Store({
 	name: 'settings',
 	cwd: settingsDir,
 });
 
 const setEmulatorPath = (name, path) => {
-	log.debug(`setting ${name} to ${path}`);
-	settingsStore.set(`${name}-exe-path`, path);
+	log.debug(`setting ${name.toLowerCase()} to ${path}`);
+	settingsStore.set(`${name.toLowerCase()}-exe-path`, path);
+};
+
+const resetSettings = (emulatorName) => {
+	resetEmulatorPath(emulatorName.toLowerCase());
 };
 
 const resetEmulatorPath = (name) => {
 	log.debug(`resetting path for emulator ${name}`);
-	settingsStore.delete(`${name}-exe-path`);
+	settingsStore.delete(`${name.toLowerCase()}-exe-path`);
 };
 
-const setRomFolderPath = (value) => {
-	log.debug(`setting rom folder path to ${value}`);
-	settingsStore.set('romfolder-path', value);
-};
-
-const resetRomFolderPath = () => {
-	log.debug('resetting rom folder path');
-	settingsStore.delete('romfolder-path');
-};
-
-/* List of all emulators' keys*/
-const getEmulators = () => {
-	const emulators = [];
-	config.emulators.forEach((element) => {
-		emulators.push(element.name);
-	});
-	return emulators;
-};
-
-/* List of all emulators' "pretty names" */
-const getEmulatorsPrettyNames = () => {
-	const emulatorsPrettyNames = [];
-	config.emulators.forEach((element) => {
-		emulatorsPrettyNames.push(element.prettyName);
-	});
-	return emulatorsPrettyNames;
-};
-
-const getEmulatorsConfig = () => {
-	var emulators = config.emulators;
-
-	/* Add paths of emulators, if they exist */
-	for (const emulator of emulators) {
-		emulator.exePath = getEmulatorPath(emulator.name);
-	}
-	emulators.find((x) => x.name === 'Rom Folder').folderPath = getRomFolderPath();
-
-	return emulators;
-};
-
-const getSupportedEmulators = (fileFormat) => {
-	const res = config.fileFormats[fileFormat.replace('.', '')] ?? [];
-	return res;
+const hasEmulator = (name) => {
+	const emulatorPath = settingsStore.get(`${name.toLowerCase()}-exe-path`);
+	return !(emulatorPath == undefined);
 };
 
 /* When multiple emulators support a single format, remember which one to use in metadata store */
@@ -122,6 +78,7 @@ const setPreferredEmulator = (romPath, emulatorName) => {
 	metadata[romPath] = { ...metadata[romPath], preferred_emulator: emulatorName };
 	metadataCache.set('metadata', metadata);
 };
+
 const getPreferredEmulator = (romPath) => {
 	const metadata = metadataCache.get('metadata', undefined);
 	if (!romPath || !metadata) return;
@@ -129,23 +86,15 @@ const getPreferredEmulator = (romPath) => {
 };
 
 export {
+	config,
+	getConfig,
 	getEmulatorPath,
-	getEmulators,
-	getEmulatorsConfig,
-	getEmulatorsPrettyNames,
 	getPreferredEmulator,
-	getRomFolderPath,
-	getSupportedEmulators,
 	hasEmulator,
-	hasSettings,
 	isDev,
 	raHasherPath,
-	resetRomFolderPath,
 	resetSettings,
 	setEmulatorPath,
 	setPreferredEmulator,
-	setRomFolderPath,
 	sevenZipPath,
 };
-
-export default config;

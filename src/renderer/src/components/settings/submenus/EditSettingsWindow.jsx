@@ -1,7 +1,7 @@
 import { useState } from 'react';
 
+import { useConfigContext } from '../../../contexts/ConfigContext';
 import { useLibrary } from '../../../contexts/LibraryContext';
-import { useEmulator } from '../../../contexts/SharedContext';
 import useProgress from '../../../hooks/useProgress';
 import EmulatorNameAndIcon from '../../EmulatorNameAndIcon';
 
@@ -13,7 +13,7 @@ const EditSettingsWindow = ({
 }) => {
 	const [isInstalling, setIsInstalling] = useState(false);
 	const [isScanning, setIsScanning] = useState(false);
-	const { refetchEmulators } = useEmulator();
+	const { refreshConfig } = useConfigContext();
 	const autoInstallProgress = useProgress(5000, isInstalling);
 	const autoScanProgress = useProgress(3000, isScanning);
 	const { hasConfigToggle, setHasConfigToggle } = useLibrary();
@@ -27,7 +27,7 @@ const EditSettingsWindow = ({
 		} catch (e) {
 			console.error(e);
 		}
-		await refetchEmulators();
+		await refreshConfig();
 		setHasConfigToggle(!hasConfigToggle);
 		setIsInstalling(false);
 	};
@@ -41,7 +41,7 @@ const EditSettingsWindow = ({
 		} catch (e) {
 			console.error(e);
 		}
-		await refetchEmulators();
+		await refreshConfig();
 		setHasConfigToggle(!hasConfigToggle);
 		setIsScanning(false);
 	};

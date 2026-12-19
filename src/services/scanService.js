@@ -6,7 +6,7 @@ import path from 'path';
 import withCache from '../caching.js';
 import { createLogger } from '../logger.js';
 import { metadataCache } from '../stores.js';
-import config, { setEmulatorPath } from './configService.js';
+import { config, setEmulatorPath } from './configService.js';
 import { romStore } from './fileService.js';
 import { getMetadata } from './metadataService.js';
 
@@ -73,7 +73,9 @@ const scanForRoms = async (folderPath) => {
 
 const doEmulatorAutoScan = async (emulatorName) => {
 	log.debug(`Scanning for ${emulatorName}...`);
-	const emulatorExeName = config.emulators.find((x) => x.name === emulatorName).finalExeName;
+	const emulatorExeName = Object.values(config.emulators).find(
+		(x) => x.name === emulatorName,
+	).finalExeName;
 
 	var response = await Promise.all(
 		DEFAULT_SCAN_FOLDERS.map(async (folder) => {
@@ -117,17 +119,8 @@ const scanForExe = async (filename, dir) => {
 
 /* Returns if the full file path is compatible with any supported emulators */
 const isSupportedFileType = (filePath) => {
-	if (!filePath.includes('.')) return false;
-	const fileExtension = filePath.split('.').at(-1);
-
-	for (const element of config.emulators) {
-		for (const format of element.fileFormats) {
-			if (format === fileExtension) {
-				return true;
-			}
-		}
-	}
-	return false;
+	const extension = path.extname(filePath).slice(1).toLowerCase();
+	return Object.hasOwn(config.fileFormats, extension);
 };
 
 export { doEmulatorAutoScan, doRomAutoScan };

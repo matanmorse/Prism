@@ -2,7 +2,8 @@ import { spawn } from 'child_process';
 
 import { createLogger } from '../logger.js';
 import { getWin } from '../main.js';
-import config, {
+import {
+	config,
 	getEmulatorPath,
 	getPreferredEmulator,
 	hasEmulator,
@@ -25,11 +26,16 @@ const launchGame = async (romPath, emulator, remember) => {
 		if (emulator === undefined) {
 			const fileType = romPath.split('.').at(-1);
 			const emulators = getEmulatorsFromExtension(fileType);
-			const inferredEmulator = emulators.find((e) => hasEmulator(e)); // pick first configured emulator
-			emulator = inferredEmulator;
-			log.debug(`Inferred Emulator ${inferredEmulator} for ${romPath}`);
+			log.info('Inferred emulators: ', emulators);
+			const inferredEmulator = emulators.find((e) => hasEmulator(e.name)); // pick first configured emulator
+			emulator = inferredEmulator.name;
+			log.debug(`Inferred Emulator ${inferredEmulator.name} for ${romPath}`);
 		}
-		const perEmulatorCLIArgs = config.emulators.find((x) => x.name === emulator).cliArgs || [];
+
+		const perEmulatorCLIArgs =
+			Object.values(config.emulators).find(
+				(x) => x.name.toLowerCase() === emulator.toLowerCase(),
+			).cliArgs || [];
 
 		const emulatorPath = getEmulatorPath(emulator);
 		if (!emulatorPath) {
@@ -62,18 +68,10 @@ const launchGame = async (romPath, emulator, remember) => {
 	});
 };
 
-/* Returns all configured emulators that can run this extension*/
+/* Returns all configured emulators that can run this extension */
 const getEmulatorsFromExtension = (extension) => {
-	const emulators = [];
-	for (const element of config.emulators) {
-		if (!element.fileFormats) continue;
-		for (const format of element.fileFormats) {
-			if (format === extension) {
-				emulators.push(element.name);
-			}
-		}
-	}
-	return emulators;
+	const ext = extension.replace(/^\./, '').toLowerCase();
+	return (config.fileFormats[ext] ?? []).map((key) => ({ key, ...config.emulators[key] }));
 };
 
 export { launchGame };

@@ -15,7 +15,7 @@ export default function GamepadHandler() {
 
 	const INITIAL_DELAY = 400;
 	const INITIAL_INTERVAL = 200;
-	const MIN_INTERVAL = 80;
+	const MIN_INTERVAL = 90;
 	const ACCELERATION = 0.85;
 	const MASH_WINDOW = 150; // ms — re-entry within this skips initial delay
 

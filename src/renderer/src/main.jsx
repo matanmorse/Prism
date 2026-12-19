@@ -4,9 +4,9 @@ import { BrowserRouter, HashRouter, Route, Routes } from 'react-router-dom';
 import { init } from '@noriginmedia/norigin-spatial-navigation-core';
 
 import { BigPictureProvider } from './contexts/BigPictureContext.jsx';
+import { ConfigProvider } from './contexts/ConfigContext.jsx';
 import { LibraryProvider } from './contexts/LibraryContext.jsx';
 import { ModalProvider } from './contexts/ModalContext.jsx';
-import { EmulatorProvider } from './contexts/SharedContext.jsx';
 import BigPictureEmulatorSettings from './pages/BigPictureEmulatorSettings.jsx';
 import BigPictureLibrarySettings from './pages/BigPictureLibrarySettings.jsx';
 import BigPictureSettings from './pages/BigPictureSettings.jsx';
@@ -25,8 +25,8 @@ init({
 createRoot(document.getElementById('main')).render(
 	<StrictMode>
 		<Router>
-			<BigPictureProvider>
-				<EmulatorProvider>
+			<ConfigProvider>
+				<BigPictureProvider>
 					<LibraryProvider>
 						<ModalProvider>
 							<Routes>
@@ -45,9 +45,8 @@ createRoot(document.getElementById('main')).render(
 							</Routes>
 						</ModalProvider>
 					</LibraryProvider>
-				</EmulatorProvider>
-				,
-			</BigPictureProvider>
+				</BigPictureProvider>
+			</ConfigProvider>
 		</Router>
 	</StrictMode>,
 );
