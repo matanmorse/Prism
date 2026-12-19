@@ -1,4 +1,4 @@
-import { useCallback, useEffect } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { FocusContext } from '@noriginmedia/norigin-spatial-navigation';
 import { LibrarySquare, ScanSearch } from 'lucide-react';
@@ -9,9 +9,9 @@ import { useModal } from '../contexts/ModalContext';
 import useFocus from '../hooks/useFocus';
 import GameOptionsModal from '../modals/GameOptionsModal';
 
-const GameInfoRow = ({ game }) => {
-	const { showModal, hideModal } = useModal();
-	const { fetchGames } = useLibrary();
+const GameInfoRow = ({ game, setAboveFoucsedRowFocusKey }) => {
+	const { showModal } = useModal();
+	const { fetchGames, games } = useLibrary();
 	const openGameSettingsModal = async () => {
 		showModal(
 			<GameOptionsModal
@@ -19,15 +19,22 @@ const GameInfoRow = ({ game }) => {
 				onConfirm={async (selected) => {
 					await window.configService.setPreferredEmulator(game.path, selected);
 					fetchGames();
-					hideModal();
 				}}
 			/>,
 		);
 	};
-
 	const { ref, focused } = useFocus({
-		focusKey: game.path,
+		focusKey: `${game.path}-option-row`,
 		onFocus: () => {
+			const thisIndex = games.findIndex((g) => g.path === game.path);
+			console.log(thisIndex);
+			if (thisIndex !== 0) {
+				setAboveFoucsedRowFocusKey(`${games[thisIndex - 1].path}-option-row`);
+			} else if (thisIndex === 0 && games.length > 1) {
+				setAboveFoucsedRowFocusKey(`${games[1].path}-option-row`);
+			} else {
+				setAboveFoucsedRowFocusKey(undefined);
+			}
 			ref.current.scrollIntoView({
 				behavior: 'smooth',
 				block: 'nearest',
@@ -53,7 +60,7 @@ const GameInfoRow = ({ game }) => {
 					/>
 				</div>
 				<div className="game-info">
-					<p className="game-title">{game.name ?? game.path.split('\\').at(-1)}</p>
+					<p className="game-title">{game.name || 'No Title Found'}</p>
 					<p className="text-footnote">{game.path.split('\\').at(-1)}</p>
 				</div>
 			</div>
@@ -63,11 +70,21 @@ const GameInfoRow = ({ game }) => {
 };
 
 export default function BigPictureLibrarySettings() {
-	const { ref, focusKey, focusSelf } = useFocus({ focusKey: 'LIBRARY_SETTINGS_ROOT' });
-	const navigate = useNavigate();
 	const { fetchGames, games } = useLibrary();
+	const [aboveFocusedRowFocusKey, setAboveFoucsedRowFocusKey] = useState(
+		`${games[0]?.path}-option-row`,
+	);
+
+	const { ref, focusKey, focusSelf } = useFocus({
+		focusKey: 'LIBRARY_SETTINGS_ROOT',
+		preferredChildFocusKey: aboveFocusedRowFocusKey,
+	});
+	const navigate = useNavigate();
 	const { hasModal } = useModal();
 
+	useEffect(() => {
+		console.log(aboveFocusedRowFocusKey);
+	}, [aboveFocusedRowFocusKey]);
 	const handleKeyDown = useCallback(
 		(e) => {
 			if (e.key !== 'Escape' || hasModal) return;
@@ -115,8 +132,12 @@ export default function BigPictureLibrarySettings() {
 						</label>
 						<hr />
 						<div className="games-table">
-							{games.map((game, key) => (
-								<GameInfoRow game={game} key={key} />
+							{games.map((game) => (
+								<GameInfoRow
+									game={game}
+									key={game.path}
+									setAboveFoucsedRowFocusKey={setAboveFoucsedRowFocusKey}
+								/>
 							))}
 						</div>
 					</div>

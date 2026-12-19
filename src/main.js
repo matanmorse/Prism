@@ -11,11 +11,18 @@ import { fileURLToPath } from 'url';
 
 import { createLogger } from './logger.js';
 import { AutoInstallAndConfigure } from './services/autoInstallService.js';
-import { getConfig, isDev, resetSettings, setPreferredEmulator } from './services/configService.js';
+import {
+	getConfig,
+	isDev,
+	resetPreferredEmulator,
+	resetSettings,
+	setPreferredEmulator,
+} from './services/configService.js';
 import {
 	clearCache as clearCacheDebug,
 	clearRoms,
 	openLogFile,
+	resetAllEmulators,
 	spamIGDB,
 	spamRAAPI,
 	spamSGDB,
@@ -98,6 +105,7 @@ app.whenReady().then(() => {
 	handleIpc('set-preferred-emulator', (e, romPath, emulatorName) =>
 		setPreferredEmulator(romPath, emulatorName),
 	);
+	handleIpc('reset-preferred-emulator', (e, romPath) => resetPreferredEmulator(romPath));
 	// Auto-installation
 	handleIpc('autoInstallAndConfigure', async (e, emulatorName) =>
 		AutoInstallAndConfigure(emulatorName),
@@ -109,6 +117,7 @@ app.whenReady().then(() => {
 	handleIpc('test-spam-igdb', () => spamIGDB());
 	handleIpc('test-spam-raapi', () => spamRAAPI());
 	handleIpc('test-spam-sgdb', () => spamSGDB());
+	handleIpc('reset-all-emulators', () => resetAllEmulators());
 	// Scanning
 	handleIpc('do-rom-auto-scan', () => doRomAutoScan());
 	handleIpc('do-emulator-auto-scan', (e, emulatorName) => doEmulatorAutoScan(emulatorName));

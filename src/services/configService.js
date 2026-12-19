@@ -75,13 +75,18 @@ const hasEmulator = (name) => {
 const setPreferredEmulator = (romPath, emulatorName) => {
 	log.info('Setting preferred emulator for ', romPath, 'to', emulatorName);
 	const metadata = metadataCache.get('metadata', {});
-	metadata[romPath] = { ...metadata[romPath], preferred_emulator: emulatorName };
+	metadata[romPath] = { ...metadata[romPath], preferred_emulator: emulatorName || undefined };
 	metadataCache.set('metadata', metadata);
 };
+
+const resetPreferredEmulator = (romPath) => setPreferredEmulator(romPath, undefined);
 
 const getPreferredEmulator = (romPath) => {
 	const metadata = metadataCache.get('metadata', undefined);
 	if (!romPath || !metadata) return;
+	log.debug(
+		`Preferred emulator for ${romPath} retrieved: ${metadata[romPath].preferred_emulator}`,
+	);
 	return metadata[romPath].preferred_emulator;
 };
 
@@ -93,6 +98,7 @@ export {
 	hasEmulator,
 	isDev,
 	raHasherPath,
+	resetPreferredEmulator,
 	resetSettings,
 	setEmulatorPath,
 	setPreferredEmulator,

@@ -80,8 +80,11 @@ const BigPictureSettings = () => {
 									>
 										Clear game metadata
 									</FocusButton>
-									<FocusButton type="primary">
-										Reset emulator configuration (TODO)
+									<FocusButton
+										type="primary"
+										onClick={() => window.debugService.resetAllEmulators()}
+									>
+										Reset emulator configuration
 									</FocusButton>
 									<FocusButton
 										type="primary"

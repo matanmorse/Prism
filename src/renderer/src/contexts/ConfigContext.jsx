@@ -101,7 +101,10 @@ export function ConfigProvider({ children }) {
 	if (error) throw error; // surfaces to the nearest error boundary
 	if (!config) return; // Don't render anything until config has loaded
 	const emulatorsToSystemNames = config.emulatorsToSystemNames;
-	console.log(config);
+	const emulatorKeysToEmulatorNames = Object.fromEntries(
+		Object.entries(config.emulators).map(([key, emu]) => [key, emu.name]),
+	);
+
 	return (
 		<ConfigContext.Provider
 			value={{
@@ -114,6 +117,7 @@ export function ConfigProvider({ children }) {
 				hasConfiguredEmulator,
 				isEmulatorConfigured,
 				emulatorsToSystemNames,
+				emulatorKeysToEmulatorNames,
 			}}
 		>
 			{children}

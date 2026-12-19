@@ -39,7 +39,6 @@ export function ModalProvider({ children }) {
 
 	const showModal = (component) => {
 		returnFocusKey.current = getCurrentFocusKey();
-		console.log(returnFocusKey.current);
 		setFocus('MODAL');
 		setModalStack((prev) => [...prev, component]);
 	};

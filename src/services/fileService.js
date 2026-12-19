@@ -26,6 +26,8 @@ const getGames = async () => {
 			const metadata = await withCache(metadataCache, 'metadata', rom, () =>
 				getMetadata(rom),
 			);
+			log.debug(rom);
+			log.debug(metadata);
 			return {
 				path: rom,
 				...metadata,

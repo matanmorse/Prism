@@ -28,6 +28,7 @@ contextBridge.exposeInMainWorld('configService', {
 	resetSettings: (emulatorName) => invoke('reset-settings', emulatorName),
 	setPreferredEmulator: (romPath, emulatorName) =>
 		invoke('set-preferred-emulator', romPath, emulatorName),
+	resetPreferredEmulator: (romPath) => invoke('reset-preferred-emulator', romPath),
 });
 
 contextBridge.exposeInMainWorld('windowService', {
@@ -57,6 +58,7 @@ contextBridge.exposeInMainWorld('debugService', {
 	testSpamIGDB: () => invoke('test-spam-igdb'),
 	testSpamSGDB: () => invoke('test-spam-sgdb'),
 	testSpamRAAPI: () => invoke('test-spam-raapi'),
+	resetAllEmulators: () => invoke('reset-all-emulators'),
 });
 
 contextBridge.exposeInMainWorld('ipcRenderer', {

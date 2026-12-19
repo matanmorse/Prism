@@ -42,14 +42,12 @@ const GameCard = ({ game, size = 1, scrollToCard }) => {
 	/* Generic launch */
 	const launchGame = async () => {
 		/* Show error if no emulators configured */
-		console.log(hasConfiguredEmulator);
 		if (!hasConfiguredEmulator) {
 			showModal(<NoEmulatorModal fileExtension={fileExtension} hideModal={hideModal} />);
 			return;
 		}
 		/* If >1 emulator supported for this file type, open modal to allow the user to choose emulator to launch with */
 		if (supportedEmulators.length > 1 && !game.preferred_emulator) {
-			console.log(game);
 			showModal(
 				<SelectEmulatorModal
 					romPath={game.path}

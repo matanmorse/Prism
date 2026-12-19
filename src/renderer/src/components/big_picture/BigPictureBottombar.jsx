@@ -1,9 +1,5 @@
 import { useNavigate } from 'react-router-dom';
-import {
-	doesFocusableExist,
-	getCurrentFocusKey,
-	setFocus,
-} from '@noriginmedia/norigin-spatial-navigation';
+import { setFocus } from '@noriginmedia/norigin-spatial-navigation';
 import { FocusContext, useFocusable } from '@noriginmedia/norigin-spatial-navigation-react';
 import {
 	Gamepad2,
@@ -29,12 +25,7 @@ const BigPictureBottombar = () => {
 			return false;
 		}
 		if (direction === 'up') {
-			console.log({
-				exists: doesFocusableExist(carouselFocusKey),
-				before: getCurrentFocusKey(),
-			});
 			setFocus(carouselFocusKey);
-			console.log('after', getCurrentFocusKey());
 			return false;
 		}
 		return true;

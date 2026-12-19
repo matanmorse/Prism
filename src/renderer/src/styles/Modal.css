@@ -146,10 +146,6 @@
 			background-color: var(--clr-surface-1);
 		}
 
-		&.selected > .label-wrapper > p {
-			color: var(--clr-primary-1);
-		}
-
 		& > p {
 			padding: 5px 10px 5px 10px;
 			margin: 0rem;

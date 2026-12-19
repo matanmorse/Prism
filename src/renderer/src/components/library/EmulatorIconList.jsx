@@ -8,7 +8,7 @@ const EmulatorIconList = ({ emulatorNameList }) => {
 					key={emulatorName}
 					src={
 						logos[`../../../static/icons/${emulatorName.toLowerCase()}-icon.svg`]
-							.default || null
+							?.default || null
 					}
 					alt={`${emulatorName} icon`}
 					className="emulator-icon"
